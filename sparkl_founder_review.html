@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SparkL | Founder Review</title>
+<style>
+:root{--bg:#f5f3fa;--panel:#fff;--ink:#242238;--muted:#716d82;--purple:#7050a8;--purple2:#eee8f8;--line:#e7e2ef;--red:#b94c5a;--green:#397b60}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial, sans-serif}
+header{background:#292638;color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:800;letter-spacing:.08em;color:#d8c4ff}.role{font-size:12px;background:#514765;padding:6px 10px;border-radius:20px}
+main{max-width:1100px;margin:28px auto;padding:0 16px}.intro h1{margin:0;font-size:27px}.intro p{color:var(--muted);margin:5px 0 20px}
+.layout{display:grid;grid-template-columns: minmax(260px, .85fr) minmax(0,1.5fr);gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 4px 16px #2926380a}
+h2{font-size:17px;margin:0 0 13px}.moment{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:11px;padding:13px;margin:0 0 10px;cursor:pointer;color:var(--ink)}
+.moment.active{border:2px solid var(--purple);background:#faf8fe;padding:12px}.moment strong{display:block}.moment small{color:var(--muted)}
+.tag{display:inline-block;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:700;background:#fbecee;color:var(--red);margin:7px 0 3px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 15px}.meta span{font-size:12px;color:var(--muted);background:#f5f3f8;border-radius:7px;padding:5px 8px}
+.section{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}.section h3{font-size:13px;color:var(--purple);margin:0 0 5px;text-transform:uppercase;letter-spacing:.05em}
+.quote{background:#f8f6fb;border-left:3px solid var(--purple);padding:12px;border-radius:7px}
+textarea{width:100%;min-height:95px;border:1px solid #d8d1e4;border-radius:9px;padding:11px;font:inherit;resize:vertical}
+button.primary{background:var(--purple);color:#fff;border:0;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer;margin-top:9px}
+button.primary:disabled{opacity:.45;cursor:not-allowed}.comment{border:1px solid var(--line);padding:10px;border-radius:9px;margin-top:9px}.comment small{color:var(--muted)}
+.note{font-size:12px;color:var(--muted);margin-top:18px}.empty{color:var(--muted);padding:12px 0}
+@media(max-width:720px){.layout{grid-template-columns:1fr}header{padding:15px}.intro h1{font-size:23px}main{margin:18px auto}}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ SPARKL</div><div class="role">FOUNDER REVIEW · DEMO MODE</div></header>
+<main>
+ <div class="intro"><h1>Flagged Moments Review</h1><p>Review session evidence, teaching actions, rules and learner-state changes. Select a flagged moment to inspect its transcript.</p></div>
+ <div class="layout">
+  <section class="panel">
+   <h2>Flagged moments <span style="color:#8a8498;font-size:12px">(3 demo records)</span></h2>
+   <div id="momentList"></div>
+  </section>
+  <section class="panel" aria-live="polite">
+   <div id="detail"></div>
+  </section>
+ </div>
+ <p class="note">Prototype limitation: this is a front-end demonstration using fictional sessions and a simulated founder-only view. It does not authenticate users or connect to a production database. Comments are stored in this browser only.</p>
+</main>
+<script>
+const moments=[
+ {id:"MOM-101",session:"Practice-2401",learner:"Maya",facilitator:"Facilitator A",time:"10:14 AM",flag:"Supportive prompting",reason:"Learner hesitation",excerpt:[["Maya","I am not sure if my answer is right. I feel a little nervous."],["Facilitator A","That is okay. Take your time. What made you choose that answer?"],["Maya","I noticed the pattern in the first two examples."],["Facilitator A","Good observation. Can you explain the pattern in one sentence?"]],action:"The facilitator acknowledged the learner's uncertainty and used an open question to invite an explanation.",rule:"Respond patiently to hesitation; encourage the learner to explain their thinking without judging the answer.",state:"Maya moved from hesitant participation to sharing an observation."},
+ {id:"MOM-102",session:"Practice-2402",learner:"Arun",facilitator:"Facilitator B",time:"11:32 AM",flag:"Attention reset",reason:"Loss of focus",excerpt:[["Arun","Can we do something else? I lost track."],["Facilitator B","Let's try one quick example. Which option would you choose: A or B?"],["Arun","B."],["Facilitator B","Great. What clue helped you choose B?"]],action:"The facilitator shortened the activity and offered a focused two-option prompt.",rule:"For a distracted learner, use short, engaging steps and check understanding before moving on.",state:"Arun re-engaged and gave a choice with a reason."},
+ {id:"MOM-103",session:"Practice-2403",learner:"Maya",facilitator:"Facilitator C",time:"1:05 PM",flag:"Explanation check",reason:"Possible misunderstanding",excerpt:[["Maya","So I just copy the first example?"],["Facilitator C","Not exactly. Look at what changes between the examples. What stays the same?"],["Maya","The number of groups stays the same."],["Facilitator C","Yes. Use that clue to try the next one yourself."]],action:"The facilitator corrected the misconception with a guiding question instead of giving the answer.",rule:"Use simple explanations and guiding questions to help learners discover the next step.",state:"Maya identified a repeated feature and was ready to attempt the next example."}
+];
+let selected=moments[0];
+function renderList(){
+ document.getElementById("momentList").innerHTML=moments.map(m=>`<button class="moment ${m.id===selected.id?'active':''}" onclick="selectMoment('${m.id}')"><strong>${m.flag}</strong><small>${m.session} · ${m.learner} · ${m.time}</small><br><span class="tag">Flagged</span><small style="display:block">${m.reason}</small></button>`).join("");
+}
+function getComments(){try{return JSON.parse(localStorage.getItem("sparklFounderComments")||"{}")}catch(e){return {}}}
+function renderDetail(){
+ const m=selected, comments=getComments()[m.id]||[];
+ document.getElementById("detail").innerHTML=`
+ <h2>${m.flag}</h2><div class="meta"><span>Session: ${m.session}</span><span>Moment: ${m.id}</span><span>Learner: ${m.learner}</span><span>Facilitator: ${m.facilitator}</span></div>
+ <div class="section"><h3>Transcript excerpt</h3><div>${m.excerpt.map(([who,say])=>`<p class="quote"><b>${who}:</b> ${say}</p>`).join("")}</div></div>
+ <div class="section"><h3>Teaching action</h3><p>${m.action}</p></div>
+ <div class="section"><h3>Relevant rule</h3><p>${m.rule}</p></div>
+ <div class="section"><h3>Learner state change</h3><p>${m.state}</p></div>
+ <div class="section"><h3>Founder comment</h3><p style="color:var(--muted);font-size:13px">Your comment will be attached to <b>${m.session}</b> · <b>${m.facilitator}</b> · <b>${m.id}</b>.</p>
+ <textarea id="commentInput" placeholder="Write a review comment for this flagged moment..."></textarea><button class="primary" onclick="saveComment()">Save comment</button><div id="commentList">${comments.length?comments.map(c=>`<div class="comment">${escapeHtml(c.text)}<br><small>${escapeHtml(c.date)} · ${escapeHtml(c.facilitator)}</small></div>`).join(""):'<p class="empty">No comments saved for this moment yet.</p>'}</div></div>`;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function selectMoment(id){selected=moments.find(m=>m.id===id);renderList();renderDetail()}
+function saveComment(){
+ const box=document.getElementById("commentInput"), text=box.value.trim();if(!text){box.focus();return}
+ const all=getComments();all[selected.id]=all[selected.id]||[];all[selected.id].push({text,date:new Date().toLocaleString(),facilitator:selected.facilitator});
+ localStorage.setItem("sparklFounderComments",JSON.stringify(all));renderDetail();
+}
+renderList();renderDetail();
+</script>
+</body></html>
