@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SparkL Facilitator Training and Practice System</title>
+
+  <style>
+    /* ---------- Theme colours ---------- */
+    :root {
+      --navy: #0b2545;
+      --navy-light: #13315c;
+      --teal: #13a89e;
+      --teal-dark: #0e8a81;
+      --teal-soft: #e8f6f5;
+      --bg: #f3f6fa;
+      --white: #ffffff;
+      --text: #1c2b3a;
+      --muted: #5f6f82;
+      --border: #dbe3ec;
+      --green: #1e8e5a;
+      --green-soft: #e3f5ec;
+      --amber: #b7791f;
+      --amber-soft: #fdf3df;
+      --red: #c0392b;
+      --red-soft: #fbe7e4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    main { max-width: 1050px; margin: 0 auto; padding: 24px 16px 40px; }
+    .hidden { display: none !important; }
+    .view { animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    /* ---------- Top bar ---------- */
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(11, 37, 69, 0.25);
+    }
+    .logo { font-size: 1.5rem; font-weight: 700; cursor: pointer; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; }
+    .logo span.l { color: var(--teal); }
+    .logo svg { width: 30px; height: 30px; }
+    .logo small {
+      font-size: 0.6rem; background: var(--teal); color: var(--white);
+      padding: 2px 6px; border-radius: 4px; vertical-align: middle;
+    }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+    .nav-btn {
+      background: none; border: none; color: #cfe0f1; font-size: 0.95rem;
+      padding: 8px 12px; border-radius: 6px; cursor: pointer;
+    }
+    .nav-btn:hover { background: var(--navy-light); color: var(--white); }
+    .user-tag {
+      background: var(--navy-light); color: var(--white); font-size: 0.8rem;
+      padding: 5px 10px; border-radius: 20px; margin-left: 6px;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light) 60%, #0f4c5c);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 40px 32px;
+      margin-bottom: 30px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero h1 { font-size: 2rem; line-height: 1.25; margin: 12px 0 14px; }
+    .hero-text { color: #d6e4f2; margin-bottom: 24px; }
+    .hero-art svg { width: 100%; height: auto; display: block; }
+    .tag {
+      display: inline-block; background: var(--teal); color: var(--white);
+      font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px;
+    }
+    .section-title { margin-bottom: 14px; color: var(--navy); }
+
+    /* ---------- Cards and grids ---------- */
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(11, 37, 69, 0.06);
+    }
+    .grid3 .card { margin-bottom: 0; }
+    .card h3 { color: var(--navy); margin-bottom: 8px; }
+    .step-card { position: relative; transition: transform 0.15s, box-shadow 0.15s; }
+    .step-card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(11, 37, 69, 0.12); }
+    .icon-circle {
+      width: 56px; height: 56px; border-radius: 14px; background: var(--teal-soft);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+    }
+    .icon-circle svg { width: 32px; height: 32px; }
+    .step-number {
+      position: absolute; top: 16px; right: 16px; width: 28px; height: 28px; border-radius: 50%;
+      background: var(--navy); color: var(--white); font-weight: 700; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .stat { display: flex; flex-direction: column; align-items: flex-start; border-top: 4px solid var(--teal); }
+    .stat-number { font-size: 2.2rem; font-weight: 700; color: var(--teal-dark); line-height: 1.2; }
+    .stat-text { font-size: 1.4rem; }
+
+    .optional-card {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: var(--teal-soft); border: 1px dashed var(--teal);
+    }
+    .optional-card svg { width: 44px; height: 44px; flex-shrink: 0; }
+
+    .notice {
+      background: #fff8e6; border-left: 4px solid #e0b43c;
+      padding: 14px 16px; border-radius: 6px; margin-top: 24px; font-size: 0.92rem;
+    }
+    .notice ul { margin: 8px 0 0 20px; }
+
+    /* ---------- Page head ---------- */
+    .page-head {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 18px;
+    }
+    .page-head h2 { color: var(--navy); }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      border: none; padding: 10px 20px; border-radius: 8px; font-size: 0.95rem;
+      font-weight: 600; cursor: pointer; margin: 4px 6px 4px 0; transition: background 0.15s;
+    }
+    .btn-navy { background: var(--navy); color: var(--white); }
+    .btn-navy:hover { background: var(--navy-light); }
+    .btn-teal { background: var(--teal); color: var(--white); }
+    .btn-teal:hover { background: var(--teal-dark); }
+    .btn-light { background: #e5ebf2; color: var(--navy); }
+    .btn-light:hover { background: #d5dee9; }
+    .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255, 255, 255, 0.6); }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.12); }
+    .btn-large { padding: 14px 32px; font-size: 1.05rem; }
+    .btn-full { width: 100%; margin: 10px 0 0; }
+    .btn-small { padding: 6px 14px; font-size: 0.85rem; }
+    .link-btn {
+      background: none; border: none; color: var(--teal-dark); cursor: pointer;
+      text-decoration: underline; font-size: inherit; margin-left: 8px;
+    }
+
+    /* ---------- Forms ---------- */
+    .label { display: block; font-weight: 600; margin: 14px 0 6px; color: var(--navy); }
+    input[type="text"], textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 1rem; font-family: inherit;
+    }
+    input[type="text"]:focus, textarea:focus { outline: 2px solid var(--teal); border-color: var(--teal); }
+    .login-wrap { max-width: 460px; margin: 20px auto; }
+    .login-art svg { width: 100%; max-width: 220px; display: block; margin: 0 auto 6px; }
+    .role-switch { display: flex; gap: 8px; }
+    .role-btn {
+      flex: 1; padding: 10px; border: 1px solid var(--border); background: var(--white);
+      border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--muted);
+    }
+    .role-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .error { color: var(--red); font-size: 0.9rem; min-height: 20px; margin-top: 8px; }
+    .success { color: var(--green); font-weight: 600; margin-bottom: 14px; }
+
+    /* ---------- Practice ---------- */
+    .option {
+      display: flex; gap: 10px; align-items: flex-start;
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; margin-bottom: 10px; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+    }
+    .option:hover { border-color: var(--teal); background: #f5fbfb; }
+    .option input { margin-top: 5px; }
+    .scenario { border-left: 5px solid var(--teal); }
+    .illus { width: 100%; height: auto; display: block; margin: 12px 0 4px; background: #f7fafc; border-radius: 10px; }
+
+    /* ---------- Badges ---------- */
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 20px;
+      font-size: 0.78rem; font-weight: 700; margin-right: 4px;
+    }
+    .badge-sim { background: #ede9fe; color: #5b3fb5; margin-bottom: 8px; }
+    .badge-good { background: var(--green-soft); color: var(--green); }
+    .badge-neutral { background: var(--amber-soft); color: var(--amber); }
+    .badge-bad { background: var(--red-soft); color: var(--red); }
+    .badge-pending { background: #eef1f5; color: var(--muted); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal-dark); }
+
+    /* ---------- Tables ---------- */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f0f4f8; color: var(--navy); }
+    .empty { color: var(--muted); padding: 14px 0; }
+
+    /* ---------- Progress overview ---------- */
+    .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .bar-label { width: 170px; font-size: 0.9rem; font-weight: 600; color: var(--navy); flex-shrink: 0; }
+    .bar-track { flex: 1; background: #eaf0f6; border-radius: 20px; height: 14px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 20px; }
+    .bar-fill.good { background: var(--green); }
+    .bar-fill.neutral { background: #e0a83a; }
+    .bar-fill.bad { background: var(--red); }
+    .bar-count { width: 24px; text-align: right; font-weight: 700; color: var(--navy); }
+    .trend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+    .dot { width: 20px; height: 20px; border-radius: 50%; display: inline-block; }
+    .dot.good { background: var(--green); }
+    .dot.neutral { background: #e0a83a; }
+    .dot.bad { background: var(--red); }
+    .insight {
+      background: var(--teal-soft); border-radius: 10px; padding: 12px 14px; margin-top: 14px; font-size: 0.93rem;
+    }
+
+    /* ---------- Simulation and scorecard ---------- */
+    .outcome-box { border-left: 6px solid var(--teal); }
+    .outcome-box.good { border-left-color: var(--green); }
+    .outcome-box.neutral { border-left-color: #e0a83a; }
+    .outcome-box.bad { border-left-color: var(--red); }
+    .sim-row { display: flex; gap: 16px; align-items: center; margin: 12px 0; }
+    .avatar { width: 96px; flex-shrink: 0; }
+    .avatar svg { width: 100%; height: auto; display: block; }
+    .bubble {
+      position: relative; background: #f3f6fa; border-radius: 14px; padding: 14px 16px;
+      font-style: italic; flex: 1; border: 1px solid var(--border);
+    }
+    .bubble::before {
+      content: ""; position: absolute; left: -9px; top: 50%; margin-top: -8px;
+      border: 8px solid transparent; border-right-color: #f3f6fa; border-left: 0;
+    }
+    .fb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .fb-card { border-radius: 14px; padding: 16px 18px; border: 1px solid var(--border); background: var(--white); }
+    .fb-card h4 { margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .fb-card.well { background: var(--green-soft); border-color: #bfe5d0; }
+    .fb-card.well h4 { color: var(--green); }
+    .fb-card.improve { background: var(--amber-soft); border-color: #f0dba8; }
+    .fb-card.improve h4 { color: var(--amber); }
+    .fb-card.next { background: var(--teal-soft); border-color: #b5e3df; }
+    .fb-card.next h4 { color: var(--teal-dark); }
+    .rules-note {
+      background: #fff8e6; border: 1px solid #f0d78c; border-radius: 8px;
+      padding: 10px 14px; font-size: 0.86rem; margin-top: 12px;
+    }
+    .score-row { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .score-row:last-child { border-bottom: none; }
+    .score-label { width: 190px; font-weight: 600; color: var(--navy); flex-shrink: 0; }
+    .expert-box { background: #f1f4fb; border-left: 4px solid var(--navy-light); border-radius: 8px; padding: 14px; white-space: pre-wrap; }
+    .recent-item {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 8px; font-size: 0.9rem;
+    }
+    .recent-item.current { border-color: var(--teal); background: var(--teal-soft); }
+
+    footer {
+      text-align: center; font-size: 0.82rem; color: var(--muted);
+      padding: 20px 16px; border-top: 1px solid var(--border);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; padding: 30px 20px; }
+      .hero-art { order: -1; max-width: 360px; margin: 0 auto; }
+    }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.5rem; }
+      .score-row { flex-direction: column; gap: 2px; }
+      .score-label { width: auto; }
+      .topbar { padding: 12px 14px; }
+      .bar-label { width: 110px; font-size: 0.8rem; }
+      .sim-row { flex-direction: column; align-items: flex-start; }
+      .bubble::before { display: none; }
+      .avatar { width: 72px; }
+    }
+
+    /* ---------- Subject-wise scenarios ---------- */
+    .pick { display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+    .pick p { margin-top: 4px; }
+    .subj-icon { font-size: 1.7rem; line-height: 1; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .chip {
+      border: 1px solid var(--border); background: var(--white); color: var(--muted);
+      padding: 7px 16px; border-radius: 20px; font-weight: 600; cursor: pointer; font-size: 0.9rem;
+    }
+    .chip.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .pick.selected { border-color: var(--teal); box-shadow: 0 0 0 2px var(--teal-soft), 0 2px 6px rgba(11, 37, 69, 0.06); }
+    .badge-age { background: #ede9fe; color: #5b3fb5; }
+  </style>
+</head>
+<body>
+
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="logo" onclick="showHome()">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="8" fill="#13a89e"></rect>
+        <path d="M17 5 L9 18 H15 L14 27 L23 13 H17 Z" fill="#ffffff"></path>
+      </svg>
+      <span>Spark<span class="l">L</span></span> 
+    </div>
+    <nav id="nav"></nav>
+  </header>
+
+  <main>
+
+    <!-- 1. LANDING PAGE -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <div>
+          <h1>SparkL Facilitator Training and Practice System</h1>
+          <p class="hero-text">
+            Practise classroom situations on your own, make your own teaching decisions,
+            and get immediate feedback to help you improve. No waiting for a trainer
+            after every attempt.
+          </p>
+          <button class="btn btn-teal btn-large" onclick="showLogin()">Get Started</button>
+          <button class="btn btn-outline btn-large" onclick="scrollToHow()">How it works</button>
+        </div>
+        <div class="hero-art" id="heroArt"></div>
+      </div>
+
+      <h2 class="section-title" id="how">How it works</h2>
+      <div class="grid3">
+        <div class="card step-card">
+          <span class="step-number">1</span>
+          <div class="icon-circle">
+            <svg viewBox="0 0 32 32" fill="none" stroke="#0e8a81" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="26" height="17" rx="3"></rect>
+              <path d="M11 28 H21 M16 22 V28"></path>
+              <path d="M13 10 L20 13.5 L13 17 Z" fill="#13a89e"></path>
+            </svg>
+          </div>
+          <h3>Practise independently</h3>
+          <p>Facilitators work through classroom scenarios on the website and choose how to respond.</p>
+        </div>
+        <div class="card step-card">
+          <span class="step-number">2</span>
+          <div class="icon-circle">
+            <svg viewBox="0 0 32 32" fill="none" stroke="#0e8a81" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6 H28 V21 H15 L9 27 V21 H4 Z"></path>
+              <path d="M10.5 13.5 L14.5 17 L21.5 10"></path>
+            </svg>
+          </div>
+          <h3>Receive immediate feedback</h3>
+          <p>The system shows a simulated learner outcome and explains the facilitator's response.</p>
+        </div>
+        <div class="card step-card">
+          <span class="step-number">3</span>
+          <div class="icon-circle">
+            <svg viewBox="0 0 32 32" fill="none" stroke="#0e8a81" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M26 12 A10 10 0 0 0 7 10"></path>
+              <path d="M7 4 V10 H13"></path>
+              <path d="M6 20 A10 10 0 0 0 25 22"></path>
+              <path d="M25 28 V22 H19"></path>
+            </svg>
+          </div>
+          <h3>Improve through repeated practice</h3>
+          <p>Facilitators review their attempts, learn from the feedback and practise again.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Subject-wise practice (ages about 3-8)</h3>
+        <p>Practise scenarios in Mathematics, English / Language, EVS, Science and General Knowledge, organised in proposed age bands of 3-4, 5-6 and 7-8 years.
+        The bands and activities are illustrative and still to be confirmed with SparkL.</p>
+        <button class="btn btn-teal" style="margin-top:10px;" onclick="showSubjects()">Explore subjects</button>
+      </div>
+
+      <div class="card optional-card">
+        <svg viewBox="0 0 44 44" fill="none" stroke="#0e8a81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="22" cy="14" r="7"></circle>
+          <path d="M8 38 C8 28 15 24 22 24 C29 24 36 28 36 38"></path>
+          <path d="M30 6 L33 9 L38 3"></path>
+        </svg>
+        <div>
+          <h3>Expert review</h3>
+          <p>
+            A trainer or expert can review selected attempts, add extra suggestions when needed,
+            and note where scenarios or feedback criteria could be improved.
+            
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 2. LOGIN -->
+    <section id="view-login" class="view hidden">
+      <div class="login-wrap">
+        <div class="card">
+          <div class="login-art" id="loginArt"></div>
+          <h2>Login</h2>
+          <p class="muted">No real authentication. Choose a role and enter a name.</p>
+
+          <label class="label">Select role</label>
+          <div class="role-switch">
+            <button id="roleFacilitator" class="role-btn active" onclick="selectRole('facilitator')">Facilitator</button>
+            <button id="roleExpert" class="role-btn" onclick="selectRole('expert')">Founder</button>
+          </div>
+
+          <label class="label" for="nameInput" id="nameLabel">Facilitator name</label>
+          <input type="text" id="nameInput" placeholder="e.g. Priya">
+
+          <p id="loginError" class="error"></p>
+          <button class="btn btn-navy btn-full" onclick="login()">Login</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FACILITATOR DASHBOARD -->
+    <section id="view-dashboard" class="view hidden">
+      <div class="page-head">
+        <div>
+          <h2 id="welcomeText">Welcome</h2>
+          <p class="muted">Facilitator dashboard</p>
+        </div>
+        <div><button class="btn btn-teal" onclick="startPractice()">Start Practice</button><button class="btn btn-navy" onclick="showSubjects()">Practise by Subject</button></div>
+      </div>
+
+      <div class="grid3">
+        <div class="card stat"><span class="stat-number" id="statAttempts">0</span><span>Completed attempts</span></div>
+        <div class="card stat"><span class="stat-number" id="statProgress">0</span><span>Attempts with Progress</span></div>
+        <div class="card stat"><span class="stat-number stat-text" id="statLatest">-</span><span>Latest outcome</span></div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h3>Your progress</h3>
+        <div id="progressBox"></div>
+      </div>
+
+      <div class="card">
+        <h3>Practice history</h3>
+        <div class="table-wrap" id="historyTable"></div>
+      </div>
+    </section>
+
+    <!-- 4. SIMULATED CLASSROOM -->
+    <section id="view-practice" class="view hidden">
+      <div class="page-head">
+        <div>
+          <h2>Simulated Classroom</h2>
+          <p class="muted" id="practiceSub">Scenario: Early number sense</p>
+        </div>
+      </div>
+
+      <div class="card scenario">
+        <span class="badge badge-sim">SIMULATED LEARNER</span>
+        <h3 id="scenarioTitle"></h3>
+        <p id="scenarioText"></p>
+        <div id="scenarioArt"></div>
+      </div>
+
+      <div class="card">
+        <h3>Choose your teaching response</h3>
+        <p class="muted" style="margin-bottom:12px;">There is no wrong click. You will get feedback straight away and can practise again.</p>
+        <div id="optionsList"></div>
+
+        <div id="customBox" class="hidden">
+          <label class="label" for="customText">Type your own response</label>
+          <textarea id="customText" rows="4" placeholder="Describe what you would say or do with the learner..."></textarea>
+        </div>
+
+        <p id="practiceError" class="error"></p>
+        <button class="btn btn-navy" onclick="submitPractice()">Submit Response</button>
+        <button class="btn btn-light" onclick="cancelPractice()">Cancel</button>
+      </div>
+    </section>
+
+    <!-- 5 and 6. SIMULATED OUTCOME AND SCORECARD -->
+    <section id="view-scorecard" class="view hidden">
+      <div id="scorecardContent"></div>
+      <button class="btn btn-teal" onclick="practiseAgain()">Practise Again</button>
+      <button class="btn btn-light" onclick="showSubjects()">Practise by Subject</button>
+      <button class="btn btn-navy" onclick="showDashboard()">Back to Dashboard</button>
+    </section>
+
+    <!-- 7. OPTIONAL EXPERT REVIEW DASHBOARD -->
+    <section id="view-expert" class="view hidden">
+      <div class="page-head">
+        <div>
+          <h2 id="expertWelcome">Expert Review</h2>
+          <p class="muted">Review selected attempts</p>
+        </div>
+      </div>
+      <div class="notice" style="margin-top:0; margin-bottom:18px;">
+        Facilitators already receive system feedback straight after each attempt
+        and can keep practising without any expert review. In this prototype you can only see attempts saved in this same browser.
+      </div>
+      <p id="expertMsg" class="success"></p>
+
+      <div class="grid3">
+        <div class="card stat"><span class="stat-number" id="mStatTotal">0</span><span>Attempts saved in this browser</span></div>
+        <div class="card stat"><span class="stat-number" id="mStatReviewed">0</span><span>Attempts with expert review</span></div>
+        <div class="card stat"><span class="stat-number" id="mStatCriteria">0</span><span>Scenario / criteria notes</span></div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h3>Facilitator attempts</h3>
+        <div class="table-wrap" id="expertTable"></div>
+      </div>
+
+      <div class="card">
+        <h3>Notes on scenarios and feedback criteria</h3>
+        <div id="criteriaNotes"></div>
+      </div>
+    </section>
+
+    <!-- 7. EXPERT REVIEW OF ONE ATTEMPT -->
+    <section id="view-review" class="view hidden">
+      <div id="reviewContent"></div>
+    </section>
+
+
+    <!-- 8. SUBJECT SELECTION -->
+    <section id="view-subjects" class="view hidden">
+      <div class="page-head">
+        <div>
+          <h2>Practise by Subject</h2>
+          <p class="muted">Choose a subject, then a topic. All learners are fictional (about 3-8 years).</p>
+        </div>
+        <button class="btn btn-light" onclick="showDashboard()">Back to Dashboard</button>
+      </div>
+      <div class="grid3" id="subjectGrid"></div>
+    </section>
+
+    <!-- 9. TOPICS AND SCENARIO CHOICE -->
+    <section id="view-topics" class="view hidden">
+      <div id="topicsContent"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <button class="link-btn" onclick="resetData()">Reset saved data</button>
+  </footer>
+
+  <script>
+    /* =========================================================
+       SparkL Facilitator Training and Practice System
+       Simple prototype. All data is fictional and saved in
+       localStorage in this browser only (not shared online).
+       Feedback is made by predefined rules. No AI is used.
+       ========================================================= */
+
+    var KEY_ATTEMPTS = "sparkl_attempts";
+    var KEY_SESSION = "sparkl_session";
+
+    var selectedRole = "facilitator";   // role chosen on the login page ("facilitator" or "expert")
+    var reviewingId = null;             // attempt the expert is reviewing
+
+    /* ---------------- SCENARIO ---------------- */
+    var SCENARIO = {
+      title: "Counting Objects Correctly (Early Number Sense)",
+      text:
+        "Learner A (fictional, age 5) is shown 7 blocks in a row. " +
+        "They point at the blocks and say numbers, but they touch some blocks twice " +
+        "and skip others. They announce, \"There are 9!\" When asked to count again, " +
+        "they get a different answer. You are the facilitator. How do you respond?"
+    };
+
+    /* ---------------- TEACHING RESPONSES ----------------
+       Illustrative rules: each option has a predefined outcome and feedback. */
+    var OPTIONS = [
+      {
+        id: "o1",
+        text: "Ask the learner to touch each block and move it to a new pile while counting aloud, one block per number.",
+        outcome: "progress",
+        why: "Moving each block as it was counted gave the learner a clear way to keep track of which blocks were already counted, so each number matched one block.",
+        wentWell: "You gave the learner a physical action (touch and move) that links one number to one block, and the learner stayed in charge of the counting.",
+        improve: "You could also ask the learner to explain how they know there are 7, to check that they understand the idea and not only the steps.",
+        next: "Try a different number of blocks (for example 5 or 9) in a scattered arrangement and ask the learner to count with the same method."
+      },
+      {
+        id: "o2",
+        text: "Tell the learner the correct answer: \"There are 7 blocks.\"",
+        outcome: "nochange",
+        why: "The learner heard the answer but did not practise a way to count accurately, so when counting again the same skipping and repeating happened.",
+        wentWell: "You stayed calm and gave a clear, correct answer, which can help the learner feel less frustrated.",
+        improve: "Telling the answer fixes this one case but does not show the learner how to count accurately. Try inviting the learner to count again with support instead.",
+        next: "Ask the learner to count again while touching each block, then ask what they notice."
+      },
+      {
+        id: "o3",
+        text: "Ask the learner to count faster and to repeat the numbers from 1 to 20 until they remember them.",
+        outcome: "misconception",
+        why: "Counting faster without checking each block makes skipping and double-counting more likely. The learner focused on saying numbers quickly instead of matching one number to one block.",
+        wentWell: "You encouraged the learner to practise number words, which is one part of counting.",
+        improve: "Speed and memorised sequences do not address the problem of matching numbers to objects. Slowing down and checking each block is likely to help more.",
+        next: "Pause and reduce the pressure. Ask the learner to count slowly while touching and moving each block."
+      },
+      {
+        id: "o4",
+        text: "Ask the learner to write the numerals 1 to 10 on paper.",
+        outcome: "nochange",
+        why: "Writing numerals practises a different skill from counting objects, so the way the learner counted the blocks stayed the same.",
+        wentWell: "You gave the learner a calm, structured task that connects to numbers.",
+        improve: "The difficulty in this scenario is counting objects accurately. A task that uses the actual blocks is more closely linked to that difficulty.",
+        next: "Go back to the blocks and ask the learner to count a smaller group, such as 4 blocks, touching each one."
+      },
+      {
+        id: "custom",
+        text: "Type my own response",
+        outcome: null
+      }
+    ];
+
+    /* ---------------- OUTCOMES ---------------- */
+    var OUTCOMES = {
+      progress: {
+        label: "Progress",
+        css: "good",
+        mood: "happy",
+        learnerReply:
+          "\"Oh! One... two... three... (moves each block) ...seven! There are seven blocks!\"",
+        generic: {
+          why: "Your response gave the learner a concrete way to keep track of which blocks were already counted.",
+          wentWell: "Your response includes a hands-on, one-by-one action with the objects.",
+          improve: "Consider also asking the learner to say how they know how many blocks there are.",
+          next: "Try the same approach with a different number of blocks."
+        }
+      },
+      nochange: {
+        label: "No Change",
+        css: "neutral",
+        mood: "neutral",
+        learnerReply:
+          "\"Okay... seven. (counts again, touching some blocks twice) ...Now it is eight?\"",
+        generic: {
+          why: "Your response did not change how the learner handles each block, so the same counting mistakes remain.",
+          wentWell: "You responded to the learner and kept the situation calm.",
+          improve: "Your response does not clearly show a way to match each number to one block. Add a specific action, such as touching or moving each block.",
+          next: "Ask the learner to count again while touching each block."
+        }
+      },
+      misconception: {
+        label: "Stronger Misconception",
+        css: "bad",
+        mood: "confused",
+        learnerReply:
+          "\"One-two-three-four-five-six-seven-eight-nine! (points quickly without touching) Nine, like before!\"",
+        generic: {
+          why: "Your response put pressure on speed or memorising, which makes it easier to skip or repeat blocks.",
+          wentWell: "You tried to help the learner with counting.",
+          improve: "Rushing or repeating without checking each block can strengthen the counting mistake. Slow the pace down.",
+          next: "Pause, then ask the learner to count slowly, touching and moving each block."
+        }
+      }
+    };
+
+    /* ---------------- RULES FOR CUSTOM RESPONSES ----------------
+       Illustrative prototype keyword rules only (not AI). */
+    var GOOD_WORDS = ["touch", "move", "point", "one by one", "one-by-one", "each", "pile", "line up", "tick", "separate", "slowly"];
+    var BAD_WORDS = ["faster", "hurry", "quickly", "memorize", "memorise", "repeat", "copy", "wrong", "stop making"];
+
+    function findWords(text, words) {
+      var found = [];
+      words.forEach(function (w) {
+        if (new RegExp("\\b" + w).test(text)) found.push(w);
+      });
+      return found;
+    }
+
+    function evaluateCustom(text) {
+      var t = text.toLowerCase();
+      var good = findWords(t, GOOD_WORDS);
+      var bad = findWords(t, BAD_WORDS);
+      var outcome = "nochange";
+      if (bad.length > good.length) outcome = "misconception";
+      else if (good.length >= 2) outcome = "progress";
+      return { outcome: outcome, good: good, bad: bad };
+    }
+
+    function quoteList(list) {
+      return list.map(function (w) { return "'" + w + "'"; }).join(", ");
+    }
+
+    /* ---------------- PICTURES (inline SVG) ---------------- */
+    function learnerInner(mood) {
+      var mouth, brows = "";
+      if (mood === "happy") {
+        mouth = '<path d="M38 60 Q50 72 62 60" stroke="#0b2545" stroke-width="3" fill="none" stroke-linecap="round"/>';
+      } else if (mood === "neutral") {
+        mouth = '<line x1="40" y1="64" x2="60" y2="64" stroke="#0b2545" stroke-width="3" stroke-linecap="round"/>';
+      } else {
+        mouth = '<path d="M38 68 Q50 58 62 68" stroke="#0b2545" stroke-width="3" fill="none" stroke-linecap="round"/>';
+        brows =
+          '<line x1="33" y1="37" x2="45" y2="33" stroke="#0b2545" stroke-width="2.5" stroke-linecap="round"/>' +
+          '<line x1="67" y1="37" x2="55" y2="33" stroke="#0b2545" stroke-width="2.5" stroke-linecap="round"/>';
+      }
+      return (
+        '<path d="M16 110 Q16 80 50 80 Q84 80 84 110 Z" fill="#13a89e"/>' +
+        '<circle cx="50" cy="47" r="30" fill="#ffd9b8"/>' +
+        '<path d="M19 46 Q20 14 50 14 Q80 14 81 46 Q66 30 50 32 Q34 30 19 46 Z" fill="#26263a"/>' +
+        '<circle cx="39" cy="48" r="3.4" fill="#0b2545"/>' +
+        '<circle cx="61" cy="48" r="3.4" fill="#0b2545"/>' +
+        brows + mouth
+      );
+    }
+
+    function avatarSvg(mood) {
+      return '<svg viewBox="0 0 100 110" role="img" aria-label="Fictional learner">' + learnerInner(mood) + "</svg>";
+    }
+
+    function blocksSvg() {
+      var s = '<svg viewBox="0 0 520 170" class="illus" role="img" aria-label="Illustration: a fictional learner next to seven blocks, saying there are 9">';
+      s += '<g transform="translate(10 55)">' + learnerInner("confused") + "</g>";
+      s += '<rect x="130" y="14" width="190" height="44" rx="14" fill="#ffffff" stroke="#13a89e" stroke-width="2"/>';
+      s += '<path d="M135 50 L112 74 L152 58 Z" fill="#ffffff" stroke="#13a89e" stroke-width="2" stroke-linejoin="round"/>';
+      s += '<rect x="134" y="48" width="30" height="8" fill="#ffffff"/>';
+      s += '<text x="225" y="43" text-anchor="middle" font-size="20" font-weight="700" fill="#0b2545" font-family="Segoe UI, Arial, sans-serif">There are 9!</text>';
+      for (var i = 0; i < 7; i++) {
+        var x = 140 + i * 52;
+        var fill = i % 2 === 0 ? "#13a89e" : "#13315c";
+        s += '<rect x="' + x + '" y="100" width="44" height="44" rx="8" fill="' + fill + '"/>';
+        s += '<text x="' + (x + 22) + '" y="129" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif">' + (i + 1) + "</text>";
+      }
+      s += '<text x="330" y="164" text-anchor="middle" font-size="11" fill="#5f6f82" font-family="Segoe UI, Arial, sans-serif">Illustration: 7 blocks, fictional learner</text>';
+      s += "</svg>";
+      return s;
+    }
+
+    function heroSvg() {
+      var s = '<svg viewBox="0 0 440 300" role="img" aria-label="Illustration: a learner counting blocks and a feedback card with a check mark">';
+      s += '<rect x="8" y="8" width="424" height="284" rx="22" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.28)"/>';
+      s += '<g transform="translate(26 78) scale(1.25)">' + learnerInner("happy") + "</g>";
+      s += '<rect x="130" y="26" width="150" height="40" rx="13" fill="#ffffff"/>';
+      s += '<path d="M140 62 L120 86 L158 66 Z" fill="#ffffff"/>';
+      s += '<text x="205" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#0b2545" font-family="Segoe UI, Arial, sans-serif">One, two, three...</text>';
+      for (var i = 0; i < 7; i++) {
+        var x = 28 + i * 55;
+        var fill = i % 2 === 0 ? "#13a89e" : "#ffffff";
+        s += '<rect x="' + x + '" y="236" width="44" height="40" rx="8" fill="' + fill + '"/>';
+      }
+      s += '<rect x="240" y="92" width="178" height="124" rx="14" fill="#ffffff"/>';
+      s += '<rect x="240" y="92" width="178" height="30" rx="14" fill="#13a89e"/>';
+      s += '<rect x="240" y="108" width="178" height="14" fill="#13a89e"/>';
+      s += '<text x="254" y="113" font-size="13" font-weight="700" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif">Immediate feedback</text>';
+      s += '<circle cx="262" cy="148" r="9" fill="#e3f5ec"/><path d="M257 148 L261 152 L267 144" stroke="#1e8e5a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+      s += '<rect x="280" y="143" width="120" height="9" rx="4" fill="#dbe3ec"/>';
+      s += '<circle cx="262" cy="176" r="9" fill="#fdf3df"/><path d="M262 171 V177 M262 180 V181" stroke="#b7791f" stroke-width="2.4" stroke-linecap="round"/>';
+      s += '<rect x="280" y="171" width="96" height="9" rx="4" fill="#dbe3ec"/>';
+      s += '<circle cx="262" cy="202" r="9" fill="#e8f6f5"/><path d="M258 202 H266 M263 198 L267 202 L263 206" stroke="#0e8a81" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+      s += '<rect x="280" y="198" width="108" height="9" rx="4" fill="#dbe3ec"/>';
+      s += "</svg>";
+      return s;
+    }
+
+    function loginSvg() {
+      return (
+        '<svg viewBox="0 0 220 110" role="img" aria-label="Illustration of a facilitator practising">' +
+        '<rect x="4" y="4" width="212" height="102" rx="16" fill="#e8f6f5"/>' +
+        '<g transform="translate(14 8) scale(0.9)">' + learnerInner("happy") + "</g>" +
+        '<rect x="112" y="26" width="26" height="26" rx="6" fill="#13a89e"/>' +
+        '<rect x="142" y="26" width="26" height="26" rx="6" fill="#13315c"/>' +
+        '<rect x="172" y="26" width="26" height="26" rx="6" fill="#13a89e"/>' +
+        '<path d="M118 78 L128 88 L150 66" stroke="#1e8e5a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+        "</svg>"
+      );
+    }
+
+    /* ---------------- HELPERS ---------------- */
+    function $(id) { return document.getElementById(id); }
+
+    function esc(text) {
+      var div = document.createElement("div");
+      div.textContent = text == null ? "" : text;
+      return div.innerHTML;
+    }
+
+    function normalizeAttempt(a) {
+      var o = OUTCOMES[a.outcome] || OUTCOMES.nochange;
+      var preset = null;
+      OPTIONS.forEach(function (opt) {
+        if (opt.id !== "custom" && opt.text === a.responseText) preset = opt;
+      });
+      var src = preset || o.generic;
+      a.why = a.why || src.why;
+      a.wentWell = a.wentWell || src.wentWell;
+      a.improve = a.improve || src.improve;
+      a.next = a.next || src.next;
+      a.learnerReply = a.learnerReply || o.learnerReply;
+      if (a.mentorFeedback && !a.expertNote) {   // older saved attempts
+        a.expertNote = a.mentorFeedback;
+        a.expertName = a.mentorName || "";
+        a.expertDate = a.feedbackDate || "";
+      }
+      a.expertNote = a.expertNote || "";
+      a.expertCriteriaNote = a.expertCriteriaNote || "";
+      a.expertName = a.expertName || "";
+      a.expertDate = a.expertDate || "";
+      return a;
+    }
+
+    function hasExpertReview(a) {
+      return a.expertNote !== "" || a.expertCriteriaNote !== "";
+    }
+
+    function getAttempts() {
+      try {
+        var list = JSON.parse(localStorage.getItem(KEY_ATTEMPTS)) || [];
+        return list.map(normalizeAttempt);
+      } catch (e) {
+        return [];
+      }
+    }
+    function saveAttempts(list) {
+      localStorage.setItem(KEY_ATTEMPTS, JSON.stringify(list));
+    }
+    function getSession() {
+      try {
+        var s = JSON.parse(localStorage.getItem(KEY_SESSION));
+        if (s && s.role === "mentor") s.role = "expert";   // older saved sessions
+        return s;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function badgeFor(outcomeKey) {
+      var o = OUTCOMES[outcomeKey] || OUTCOMES.nochange;
+      var cls = o.css === "good" ? "badge-good" : o.css === "bad" ? "badge-bad" : "badge-neutral";
+      return '<span class="badge ' + cls + '">' + o.label + "</span>";
+    }
+
+    /* ---------------- NAVIGATION ---------------- */
+    function showView(id) {
+      var views = document.querySelectorAll(".view");
+      views.forEach(function (v) { v.classList.add("hidden"); });
+      $(id).classList.remove("hidden");
+      renderNav();
+      window.scrollTo(0, 0);
+    }
+
+    function renderNav() {
+      var s = getSession();
+      var html = '<button class="nav-btn" onclick="showHome()">Home</button>';
+
+      if (!s) {
+        html += '<button class="nav-btn" onclick="showLogin()">Login</button>';
+      } else if (s.role === "facilitator") {
+        html += '<button class="nav-btn" onclick="showDashboard()">Dashboard</button>';
+        html += '<button class="nav-btn" onclick="startPractice()">Start Practice</button>';
+        html += '<button class="nav-btn" onclick="showSubjects()">Subjects</button>';
+      } else {
+        html += '<button class="nav-btn" onclick="showExpert()">Expert Review</button>';
+      }
+
+      if (s) {
+        html += '<button class="nav-btn" onclick="logout()">Switch Role / Logout</button>';
+        html += '<span class="user-tag">' + esc(s.name) + " (" + (s.role === "expert" ? "founder" : s.role) + ")</span>";
+      }
+      $("nav").innerHTML = html;
+    }
+
+    function showHome() { showView("view-home"); }
+
+    function scrollToHow() {
+      var el = $("how");
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function showLogin() {
+      selectRole(selectedRole);
+      $("loginError").textContent = "";
+      showView("view-login");
+    }
+
+    /* Pages that need a login: send the user to login if not allowed */
+    function requireRole(role) {
+      var s = getSession();
+      if (!s || s.role !== role) {
+        showLogin();
+        return false;
+      }
+      return true;
+    }
+
+    /* ---------------- LOGIN ---------------- */
+    function selectRole(role) {
+      selectedRole = role;
+      $("roleFacilitator").classList.toggle("active", role === "facilitator");
+      $("roleExpert").classList.toggle("active", role === "expert");
+      $("nameLabel").textContent = role === "facilitator" ? "Facilitator name" : "Founder name";
+      $("nameInput").placeholder = role === "facilitator" ? "e.g. Priya" : "";
+    }
+
+    function login() {
+      var name = $("nameInput").value.trim();
+      if (name === "") {
+        $("loginError").textContent = "Please enter a name to continue.";
+        return;
+      }
+      localStorage.setItem(KEY_SESSION, JSON.stringify({ role: selectedRole, name: name }));
+      $("nameInput").value = "";
+      if (selectedRole === "facilitator") {
+        showDashboard();
+      } else {
+        showExpert();
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem(KEY_SESSION);
+      showLogin();
+    }
+
+    /* ---------------- FACILITATOR DASHBOARD ---------------- */
+    function myAttempts() {     // oldest first
+      var s = getSession();
+      return getAttempts().filter(function (a) {
+        return a.facilitator.toLowerCase() === s.name.toLowerCase();
+      });
+    }
+
+    function insightFor(mine) {
+      if (mine.length === 0) {
+        return "You have not practised yet. Start with the counting scenario to see your first simulated outcome and feedback.";
+      }
+      var last = mine[mine.length - 1];
+      if (last.outcome === "progress") {
+        return "Your latest attempt led to Progress. Practise again and see whether you can use the same idea in a different way.";
+      }
+      if (last.outcome === "nochange") {
+        return "Your latest attempt led to No Change. Read the suggested next step on that scorecard and try a different response.";
+      }
+      return "Your latest attempt strengthened the misconception. Review that scorecard, then try again with a slower, hands-on response.";
+    }
+
+    function progressHtml(mine) {
+      if (mine.length === 0) {
+        return '<p class="empty">Complete a practice attempt to see your progress here.</p>' +
+               '<div class="insight">' + insightFor(mine) + "</div>";
+      }
+      var counts = { progress: 0, nochange: 0, misconception: 0 };
+      mine.forEach(function (a) { counts[a.outcome]++; });
+
+      var html = "";
+      ["progress", "nochange", "misconception"].forEach(function (k) {
+        var pct = Math.round((counts[k] / mine.length) * 100);
+        html +=
+          '<div class="bar-row"><span class="bar-label">' + OUTCOMES[k].label + "</span>" +
+          '<div class="bar-track"><div class="bar-fill ' + OUTCOMES[k].css + '" style="width:' + pct + '%"></div></div>' +
+          '<span class="bar-count">' + counts[k] + "</span></div>";
+      });
+
+      html += '<p class="muted" style="margin-top:12px;">Attempts in order (oldest to newest):</p><div class="trend">';
+      mine.forEach(function (a, i) {
+        html += '<span class="dot ' + OUTCOMES[a.outcome].css + '" title="Attempt ' + (i + 1) + ": " + OUTCOMES[a.outcome].label + '"></span>';
+      });
+      html += "</div>";
+      html += '<div class="insight">' + insightFor(mine) + "</div>";
+      return html;
+    }
+
+    function showDashboard() {
+      if (!requireRole("facilitator")) return;
+      var s = getSession();
+      var mine = myAttempts();
+      var progressCount = mine.filter(function (a) { return a.outcome === "progress"; }).length;
+
+      $("welcomeText").textContent = "Welcome, " + s.name + "!";
+      $("statAttempts").textContent = mine.length;
+      $("statProgress").textContent = progressCount;
+      $("statLatest").textContent = mine.length ? OUTCOMES[mine[mine.length - 1].outcome].label : "-";
+      $("progressBox").innerHTML = progressHtml(mine);
+
+      if (mine.length === 0) {
+        $("historyTable").innerHTML = '<p class="empty">No practice attempts yet. Click "Start Practice" to begin.</p>';
+      } else {
+        var rows = "";
+        mine.slice().reverse().forEach(function (a) {
+          rows +=
+            "<tr>" +
+            "<td>" + esc(a.date) + "</td>" +
+            "<td>" + esc(a.scenarioTitle) + "</td>" +
+            "<td>" + badgeFor(a.outcome) + "</td>" +
+            "<td>" + (hasExpertReview(a) ? '<span class="badge badge-teal">Expert note available</span>' : "-") + "</td>" +
+            '<td><button class="btn btn-light btn-small" onclick="showScorecard(' + a.id + ')">View scorecard</button></td>' +
+            "</tr>";
+        });
+        $("historyTable").innerHTML =
+          "<table><thead><tr><th>Date</th><th>Scenario</th><th>Outcome</th><th>Expert note</th><th></th></tr></thead><tbody>" +
+          rows + "</tbody></table>";
+      }
+      showView("view-dashboard");
+    }
+
+    /* ---------------- PRACTICE ---------------- */
+    function startPractice() {
+      if (!requireRole("facilitator")) return;
+
+      currentScn = null;
+      $("practiceSub").textContent = "Scenario: Early number sense";
+      $("scenarioTitle").textContent = SCENARIO.title;
+      $("scenarioText").textContent = SCENARIO.text;
+      $("scenarioArt").innerHTML = blocksSvg();
+
+      var html = "";
+      OPTIONS.forEach(function (o) {
+        html +=
+          '<label class="option">' +
+          '<input type="radio" name="response" value="' + o.id + '" onchange="toggleCustom()">' +
+          "<span>" + esc(o.text) + "</span></label>";
+      });
+      $("optionsList").innerHTML = html;
+      $("customText").value = "";
+      $("customBox").classList.add("hidden");
+      $("practiceError").textContent = "";
+      showView("view-practice");
+    }
+
+    function toggleCustom() {
+      var chosen = document.querySelector('input[name="response"]:checked');
+      var isCustom = chosen && chosen.value === "custom";
+      $("customBox").classList.toggle("hidden", !isCustom);
+    }
+
+    function submitPractice() {
+      if (currentScn) { submitSubjectPractice(); return; }
+      var chosen = document.querySelector('input[name="response"]:checked');
+      if (!chosen) {
+        $("practiceError").textContent = "Please choose a teaching response.";
+        return;
+      }
+
+      var option = OPTIONS.find(function (o) { return o.id === chosen.value; });
+      var responseText = option.text;
+      var responseType = "Selected option";
+      var outcomeKey = option.outcome;
+      var fb;
+
+      if (option.id === "custom") {
+        var typed = $("customText").value.trim();
+        if (typed === "") {
+          $("practiceError").textContent = "Please type your custom response.";
+          return;
+        }
+        var result = evaluateCustom(typed);
+        var g = OUTCOMES[result.outcome].generic;
+        responseText = typed;
+        responseType = "Custom response";
+        outcomeKey = result.outcome;
+        fb = {
+          why: g.why,
+          wentWell: g.wentWell + (result.good.length ? " Words like " + quoteList(result.good) + " point to hands-on counting." : ""),
+          improve: g.improve + (result.bad.length ? " Words like " + quoteList(result.bad) + " suggest speed or pressure on the learner." : ""),
+          next: g.next
+        };
+      } else {
+        fb = option;
+      }
+
+      var s = getSession();
+      var attempt = {
+        id: Date.now() * 1000 + Math.floor(Math.random() * 1000),
+        facilitator: s.name,
+        date: new Date().toLocaleString(),
+        scenarioTitle: SCENARIO.title,
+        responseText: responseText,
+        responseType: responseType,
+        outcome: outcomeKey,
+        learnerReply: OUTCOMES[outcomeKey].learnerReply,
+        why: fb.why,
+        wentWell: fb.wentWell,
+        improve: fb.improve,
+        next: fb.next,
+        expertNote: "",
+        expertCriteriaNote: "",
+        expertName: "",
+        expertDate: ""
+      };
+
+      var list = getAttempts();
+      list.push(attempt);
+      saveAttempts(list);          // saved in localStorage
+
+      showScorecard(attempt.id);
+    }
+
+    /* ---------------- SIMULATED OUTCOME + SCORECARD ---------------- */
+    function scoreRow(label, valueHtml) {
+      return '<div class="score-row"><span class="score-label">' + label + "</span><span>" + valueHtml + "</span></div>";
+    }
+
+    function showScorecard(id) {
+      if (!requireRole("facilitator")) return;
+      var a = getAttempts().find(function (x) { return x.id === id; });
+      if (!a) { showDashboard(); return; }
+
+      var mine = myAttempts();
+      var o = OUTCOMES[a.outcome];
+      viewingId = id;
+
+      var html = "";
+
+      /* Simulated outcome */
+      html +=
+        '<div class="card outcome-box ' + o.css + '">' +
+        "<h3>Simulated outcome</h3>" +
+        "<h2>" + badgeFor(a.outcome) + "</h2>" +
+        '<div class="sim-row"><div class="avatar">' + avatarSvg(o.mood) + "</div>" +
+        '<div class="bubble">' + esc(a.learnerReply) + "</div></div>" +
+        "<p><strong>Why this happened:</strong> " + esc(a.why) + "</p>" +
+        "</div>";
+
+      /* System feedback */
+      html +=
+        '<div class="fb-grid">' +
+        '<div class="fb-card well"><h4>&#10003; What went well</h4><p>' + esc(a.wentWell) + "</p></div>" +
+        '<div class="fb-card improve"><h4>&#9888; What could be improved</h4><p>' + esc(a.improve) + "</p></div>" +
+        '<div class="fb-card next"><h4>&#10132; Suggested next step</h4><p>' + esc(a.next) + "</p></div>" +
+        "</div>";
+
+      /* Scorecard details */
+      html +=
+        '<div class="card">' +
+        "<h3>Practice Scorecard</h3>" +
+        scoreRow("Facilitator", esc(a.facilitator)) +
+        scoreRow("Scenario attempted", esc(a.scenarioTitle)) +
+        (a.ageBand ? scoreRow("Subject / topic / age band", esc(a.subject + " / " + a.topic + " / " + a.ageBand + " years (proposed band)")) : "") +
+        scoreRow("Your response (" + esc(a.responseType) + ")", esc(a.responseText)) +
+        scoreRow("Simulated learner outcome", badgeFor(a.outcome)) +
+        scoreRow("Date", esc(a.date)) +
+        scoreRow("Saved", "Saved in this browser (localStorage). Not shared online.") +
+        "</div>";
+
+      /* Expert suggestion (only if one exists) */
+      if (hasExpertReview(a) && a.expertNote) {
+        html +=
+          '<div class="card">' +
+          "<h3>Expert suggestion</h3>" +
+          '<div class="expert-box">' + esc(a.expertNote) + "</div>" +
+          '<p class="muted" style="margin-top:8px;">Added by ' + esc(a.expertName) + (a.expertDate ? " on " + esc(a.expertDate) : "") +
+          "</p>" +
+          "</div>";
+      }
+
+      /* Saved attempt history */
+      html += '<div class="card"><h3>Your saved attempts</h3>';
+      mine.slice().reverse().slice(0, 5).forEach(function (x) {
+        html +=
+          '<div class="recent-item' + (x.id === id ? " current" : "") + '">' +
+          "<span>" + esc(x.date) + "</span>" + badgeFor(x.outcome) +
+          (x.id === id
+            ? '<span class="muted">Viewing now</span>'
+            : '<button class="btn btn-light btn-small" onclick="showScorecard(' + x.id + ')">View</button>') +
+          "</div>";
+      });
+      html += "</div>";
+
+      $("scorecardContent").innerHTML = html;
+      showView("view-scorecard");
+    }
+
+    /* ---------------- OPTIONAL EXPERT REVIEW ---------------- */
+    function showExpert(message) {
+      if (!requireRole("expert")) return;
+      var s = getSession();
+      var all = getAttempts();
+      var reviewed = all.filter(hasExpertReview).length;
+      var criteria = all.filter(function (a) { return a.expertCriteriaNote !== ""; });
+
+      $("expertWelcome").textContent = "Expert Review - " + s.name;
+      $("expertMsg").textContent = message || "";
+      $("mStatTotal").textContent = all.length;
+      $("mStatReviewed").textContent = reviewed;
+      $("mStatCriteria").textContent = criteria.length;
+
+      if (all.length === 0) {
+        $("expertTable").innerHTML =
+          '<p class="empty">No attempts saved in this browser yet. Log in as a facilitator and complete a practice first.</p>';
+      } else {
+        var rows = "";
+        all.slice().reverse().forEach(function (a) {
+          rows +=
+            "<tr>" +
+            "<td>" + esc(a.facilitator) + "</td>" +
+            "<td>" + esc(a.date) + "</td>" +
+            "<td>" + badgeFor(a.outcome) + "</td>" +
+            "<td>" + (hasExpertReview(a)
+              ? '<span class="badge badge-good">Reviewed</span>'
+              : '<span class="badge badge-pending">Not reviewed</span>') + "</td>" +
+            '<td><button class="btn btn-teal btn-small" onclick="openReview(' + a.id + ')">Open</button></td>' +
+            "</tr>";
+        });
+        $("expertTable").innerHTML =
+          "<table><thead><tr><th>Facilitator</th><th>Date</th><th>Outcome</th><th>Expert review</th><th></th></tr></thead><tbody>" +
+          rows + "</tbody></table>";
+      }
+
+      if (criteria.length === 0) {
+        $("criteriaNotes").innerHTML =
+          '<p class="empty">No notes yet. When you review an attempt you can note ideas for improving the scenario or feedback criteria.</p>';
+      } else {
+        var notes = "";
+        criteria.slice().reverse().forEach(function (a) {
+          notes +=
+            '<div class="expert-box" style="margin-bottom:10px;">' + esc(a.expertCriteriaNote) +
+            '<br><span class="muted">' + esc(a.expertName) + (a.expertDate ? ", " + esc(a.expertDate) : "") + "</span></div>";
+        });
+        $("criteriaNotes").innerHTML = notes;
+      }
+      showView("view-expert");
+    }
+
+    function openReview(id) {
+      if (!requireRole("expert")) return;
+      var a = getAttempts().find(function (x) { return x.id === id; });
+      if (!a) { showExpert(); return; }
+      reviewingId = id;
+
+      $("reviewContent").innerHTML =
+        '<div class="page-head"><div><h2>Review Attempt</h2>' +
+        '<p class="muted">Facilitator: ' + esc(a.facilitator) + "</p></div></div>" +
+
+        '<div class="card">' +
+        "<h3>Attempt details</h3>" +
+        scoreRow("Date", esc(a.date)) +
+        scoreRow("Scenario", esc(a.scenarioTitle)) +
+        scoreRow("Response (" + esc(a.responseType) + ")", esc(a.responseText)) +
+        scoreRow("Simulated outcome", badgeFor(a.outcome)) +
+        scoreRow("Simulated learner reply", esc(a.learnerReply)) +
+        scoreRow("Why (system)", esc(a.why)) +
+        scoreRow("What went well (system)", esc(a.wentWell)) +
+        scoreRow("Could be improved (system)", esc(a.improve)) +
+        scoreRow("Suggested next step (system)", esc(a.next)) +
+        "</div>" +
+
+        '<div class="card">' +
+        "<h3>Your review</h3>" +
+        '<label class="label" for="expertText">Additional suggestion for the facilitator</label>' +
+        '<textarea id="expertText" rows="4" placeholder="Extra advice that the system feedback does not cover..."></textarea>' +
+        '<label class="label" for="criteriaText">Notes on the scenario or feedback criteria</label>' +
+        '<textarea id="criteriaText" rows="4" placeholder="Is the scenario realistic? Should the feedback rules change?"></textarea>' +
+        '<p id="reviewError" class="error"></p>' +
+        '<button class="btn btn-navy" onclick="submitReview()">Save Review</button>' +
+        '<button class="btn btn-light" onclick="showExpert()">Back</button>' +
+        "</div>";
+
+      $("expertText").value = a.expertNote || "";
+      $("criteriaText").value = a.expertCriteriaNote || "";
+      showView("view-review");
+    }
+
+    function submitReview() {
+      var note = $("expertText").value.trim();
+      var criteria = $("criteriaText").value.trim();
+      if (note === "" && criteria === "") {
+        $("reviewError").textContent = "Please write at least one note before saving.";
+        return;
+      }
+      var s = getSession();
+      var list = getAttempts();
+      var a = list.find(function (x) { return x.id === reviewingId; });
+      a.expertNote = note;
+      a.expertCriteriaNote = criteria;
+      a.expertName = s.name;
+      a.expertDate = new Date().toLocaleString();
+      saveAttempts(list);           // saved in localStorage
+
+      showExpert("Review saved for " + a.facilitator + ".");
+    }
+
+    /* ---------------- RESET SAVED DATA ---------------- */
+    function resetData() {
+      if (confirm("Delete all attempts and expert notes saved in this browser?")) {
+        localStorage.removeItem(KEY_ATTEMPTS);
+        localStorage.removeItem(KEY_SESSION);
+        showHome();
+      }
+    }
+
+    /* =========================================================
+       SUBJECT-WISE SCENARIOS (reusable data structure)
+       S(band, situation, good, partial, weak, poor, keyIdea, nextStep, progressReply)
+       Options map to outcomes: good -> Progress, partial and weak -> No Change,
+       poor -> Stronger Misconception. Feedback is built from predefined rules.
+       ILLUSTRATIVE ONLY: not AI-generated, not official SparkL methods.
+       Age bands are proposed and to be confirmed with SparkL.
+       ========================================================= */
+    var AGE_BANDS = ["3-4", "5-6", "7-8"];
+    var OPT_OUTCOMES = ["progress", "nochange", "nochange", "misconception"];
+
+    function S(band, sit, good, part, weak, poor, k, next, reply) {
+      return { band: band, sit: sit, opts: [good, part, weak, poor], k: k, next: next, reply: reply };
+    }
+    function T(name) { return { name: name, scenarios: Array.prototype.slice.call(arguments, 1) }; }
+
+    var SUBJECTS = [
+      { id: "math", name: "Mathematics", icon: "&#10133;", topics: [
+        T("Counting numbers and objects", S("3-4",
+          "Meera (fictional, age 4) says 1 to 5 quickly while pointing around a pile of 5 crayons, then announces there are 6.",
+          "Slide each crayon into a new row while she counts slowly, one crayon for each number.",
+          "Say 'Let's count to 10 together' and recite numbers without the crayons.",
+          "Tell her 'There are 5 crayons' and move on.",
+          "Say 'Count faster, you are mixing them up!'",
+          "matching one number to one object", "Try 3 and then 6 objects in a line, then in a scattered group.",
+          "\"One... two... three... four... five! Five crayons!\"")),
+        T("Number recognition", S("3-4",
+          "Arjun (fictional, age 4) counts to 10 aloud, but when shown the numeral 7 he says 'two'.",
+          "Show the numeral 7 next to 7 objects, trace it together and say 'seven'.",
+          "Show flashcards 1 to 10 in order again.",
+          "Say 'That's 7' and hold up the next card.",
+          "Say 'You should know this by now. Try again.'",
+          "linking a numeral to a quantity", "Play a game: find the card that matches a group of objects.",
+          "\"Seven! Seven blocks, seven!\"")),
+        T("Addition and subtraction using objects", S("5-6",
+          "Zoya (fictional, age 5) is asked 'What is 3 apples and 2 more apples?' She says 4 because she counts only the new apples.",
+          "Give her 3 counters and 2 more, let her push them together and count them all.",
+          "Write 3 + 2 on the board and explain the plus sign.",
+          "Tell her the answer is 5 and ask her to remember it.",
+          "Ask her to repeat the sums 1+1 to 5+5 until she has memorised them.",
+          "combining two groups and counting all of them", "Try 4 + 3, then act out taking 2 away from 6 counters.",
+          "\"Three... then four, five! Five altogether!\"")),
+        T("Basic shapes and patterns", S("3-4",
+          "Kabir (fictional, age 4) calls every flat shape 'a circle', including a triangle and a square.",
+          "Let him feel and count the corners of each shape and compare them with the circle.",
+          "Show a shape poster and ask him to repeat the names.",
+          "Say 'No, that's a triangle' and take the shape away.",
+          "Tell him he is wrong and ask him to name every shape in front of the class.",
+          "noticing sides and corners by touching", "Go on a shape hunt: find things with 3 corners or no corners.",
+          "\"This one has pointy corners! Three! A triangle!\"")),
+        T("Comparing quantities (more, less, equal)", S("5-6",
+          "Ishaan (fictional, age 6) sees 4 spread-out counters and 6 close-together counters and says the spread-out row has more.",
+          "Line the counters up in pairs, one from each row, and ask what is left over.",
+          "Ask him to count each row again and say the numbers.",
+          "Say 'Look carefully, the other row has more' without showing why.",
+          "Tell him to guess quickly and move on.",
+          "matching one to one to compare more, less and equal", "Make the rows equal and ask how many must be added to match.",
+          "\"The other row has two left over, so it has more!\"")),
+        T("Fractions: halves and quarters", S("7-8",
+          "Tara (fictional, age 7) folds paper into two unequal parts and says it shows 'halves'.",
+          "Ask her to fold so the edges meet exactly, open it to check both parts match, then fold again for quarters.",
+          "Show a picture of a pizza cut in half and ask her to copy it.",
+          "Say 'Half means two parts' and hand out a worksheet.",
+          "Tell her the paper is wrong and she must redo it quickly.",
+          "halves are two equal parts", "Share a paper strip or chapati into 4 equal parts and name them quarters.",
+          "\"Now both sides match! Two equal halves, and four quarters!\"")),
+        T("Sorting and grouping objects", S("3-4",
+          "Neha (fictional, age 3) puts all the buttons in one pile because 'they are all nice' and does not sort them.",
+          "Ask 'Which ones look the same?', sort two buttons by colour as a model, then let her continue.",
+          "Sort all the buttons for her and show the finished groups.",
+          "Give her three bowls and leave without any comment.",
+          "Say 'That's not sorting, do it properly' and take the buttons.",
+          "choosing one clear rule such as colour or size", "Ask her to sort the same buttons by size, using a new rule.",
+          "\"Red here, blue here! They go together!\"")),
+        T("Simple measurement activities", S("7-8",
+          "Dev (fictional, age 7) measures a pencil with paperclips but leaves gaps between them and says it is '6 clips'.",
+          "Show him how to place clips end to end from the pencil's tip with no gaps, then recount.",
+          "Give him a ruler and tell him to read the number.",
+          "Tell him the pencil is 8 clips long.",
+          "Tell him to guess the nearest number to save time.",
+          "using equal units placed end to end from the start", "Measure a desk with hand spans and discuss why results differ between friends.",
+          "\"No gaps this time... 8 clips!\""))
+      ]},
+      { id: "eng", name: "English / Language", icon: "&#128214;", topics: [
+        T("Alphabet recognition (A-Z)", S("3-4",
+          "Rhea (fictional, age 3) sings the alphabet song but cannot point to 'B' among letter cards.",
+          "Show a large 'B' with a picture of a ball, trace it together, then ask her to find it among 3 cards.",
+          "Sing the alphabet song again, faster, together.",
+          "Say 'This is B' and hold up the next card.",
+          "Say 'You know the song, so you must know the letters. Try again.'",
+          "connecting each letter's shape to its name and a picture", "Play 'find the letter' with 3 cards, then 5.",
+          "\"B! B for ball! Here it is!\"")),
+        T("Matching uppercase and lowercase letters", S("5-6",
+          "Aman (fictional, age 5) matches 'A' with 'a' but pairs 'B' with 'd'.",
+          "Place B and b side by side with a ball picture, trace both with a finger, then let him match again.",
+          "Show the whole alphabet chart and ask him to read it.",
+          "Say 'No, B goes with b' and swap the cards.",
+          "Say 'Look properly, you keep mixing them up!'",
+          "noticing how each pair of letters looks alike", "Match 3 easy pairs (C c, S s) before trying b and d again.",
+          "\"B and b! They both have a round tummy!\"")),
+        T("Phonics and letter sounds", S("3-4",
+          "Sana (fictional, age 4) says the letter name 'em' for M but not its sound.",
+          "Say 'mmm' while rubbing your tummy, show a picture of milk and let her copy the sound.",
+          "Ask her to say 'em' again, slowly.",
+          "Say 'It makes mmm' once and move to the next letter.",
+          "Repeat 'No, mmm!' louder until she says it.",
+          "hearing and saying the letter's sound with a picture cue", "Practise the 'mmm' sound with moon, mat and mango pictures.",
+          "\"Mmm! Milk! M says mmm!\"")),
+        T("Identifying beginning sounds", S("5-6",
+          "Rohit (fictional, age 6) is shown a picture of a sun and says it starts with 'm'.",
+          "Stretch the word ('sss-un'), ask what he hears first and let him try with other pictures.",
+          "Show the letter S and tell him sun begins with it.",
+          "Ask him to keep guessing until he gets it.",
+          "Say 'Wrong' and move to a harder picture.",
+          "listening for the first sound by stretching the word", "Sort 6 picture cards into groups by first sound: s, m, t.",
+          "\"Sss-sun! It starts with sss!\"")),
+        T("Simple vocabulary building", S("3-4",
+          "Tia (fictional, age 3) calls every animal 'doggy', including a cat and a cow.",
+          "Show a toy cat and cow, name each with actions and sounds ('meow', 'moo') and let her repeat.",
+          "Show an animal poster and name all the animals at once.",
+          "Say 'That is a cat, not a doggy.'",
+          "Tell her she is saying it wrong and ask her to say 'cat' ten times.",
+          "naming real objects with actions and sounds", "Play a guessing game: 'I say moo. Who am I?'",
+          "\"Cat! Meow! The cow says moo!\"")),
+        T("Picture-based storytelling", S("5-6",
+          "Vik (fictional, age 6) looks at a picture of a boy with a kite and says only 'boy, kite'.",
+          "Ask open questions ('What is the boy doing? What happens next?') and retell his ideas in a full sentence.",
+          "Tell him the story of the picture yourself.",
+          "Ask only yes/no questions: 'Is it a boy? Is it a kite?'",
+          "Say 'Tell a full story now or sit down.'",
+          "open questions that invite the learner's own ideas", "Give 3 pictures in order and ask for a beginning, middle and end.",
+          "\"The boy flies a kite and then it goes up high!\"")),
+        T("Word recognition", S("7-8",
+          "Maya (fictional, age 7) reads 'cat' correctly but guesses 'dog' for 'dig' from the first letter.",
+          "Ask her to point to each letter, say /d/ /i/ /g/ slowly and blend the sounds into the word.",
+          "Give her a list of flashcards to read every day.",
+          "Tell her 'It's dig' and point to the next word.",
+          "Say 'Don't guess, you are careless.'",
+          "blending letter sounds instead of guessing", "Read 5 short words (dig, dog, dug) by blending, then use one in a sentence.",
+          "\"D-i-g... dig!\"")),
+        T("Forming simple sentences", S("7-8",
+          "Nikhil (fictional, age 7) says 'dog run' when shown a picture of a dog running.",
+          "Say it back as a full sentence, 'The dog runs', then ask him to say it and add who, what or where.",
+          "Write 'The dog runs' for him to copy.",
+          "Ask him to say 'a sentence' again.",
+          "Say 'That's not a sentence' and ask him to copy ten sentences.",
+          "modelling and extending full sentences", "Show a new picture and ask for a sentence with who, doing what, and where.",
+          "\"The dog runs in the park!\"")),
+        T("Listening and speaking activities", S("5-6",
+          "Pari (fictional, age 5) rarely speaks in group time and looks away when asked a question.",
+          "Ask one easy choice question ('Mangoes or bananas?') and wait calmly for her answer.",
+          "Ask her to tell a story to the whole class.",
+          "Ask once, then move on to a talkative learner.",
+          "Say 'Speak up, everyone is waiting.'",
+          "low-pressure speaking with simple choices and time to answer", "Let her talk to a partner or puppet first, then a small group.",
+          "\"Mango. I like mango.\" (smiles)"))
+      ]},
+      { id: "evs", name: "Environmental Studies (EVS)", icon: "&#127807;", topics: [
+        T("Animals and their habitats", S("3-4",
+          "Ravi (fictional, age 4) says a fish lives in a tree.",
+          "Show pictures of a fish in water and a bird in a tree, then sort animal cards onto 'water' and 'land' mats.",
+          "Tell him 'Fish live in water' and ask him to repeat it.",
+          "Ask 'Are you sure?' and wait.",
+          "Say 'That's silly, fish don't live in trees.'",
+          "matching animals to where they live using pictures", "Sort 6 animals into water, land and sky.",
+          "\"Fish in water! Birds in trees!\"")),
+        T("Plants and their parts", S("5-6",
+          "Lina (fictional, age 5) draws only a flower and says plants have 'just flowers'.",
+          "Let her touch a real small plant (or a picture) and name the root, stem and leaf together.",
+          "Show a diagram and read the part names aloud.",
+          "Say 'Plants have leaves too' and continue the lesson.",
+          "Mark her drawing as wrong in front of the class.",
+          "touching and naming real plant parts", "Draw a plant with root, stem, leaf and flower with the real plant nearby.",
+          "\"Roots! Stem! Leaves! And a flower!\"")),
+        T("Parts of the human body", S("3-4",
+          "Om (fictional, age 3) points to his knee when asked for his elbow.",
+          "Sing 'Head, shoulders, knees and toes' touching each part, then add 'elbow' and let him touch it.",
+          "Show a body chart and name the parts.",
+          "Point to the elbow yourself and say 'elbow'.",
+          "Say 'No! That's your knee, listen!'",
+          "touching and naming body parts through movement and song", "Play 'Teacher says touch your...' with five body parts.",
+          "\"Elbow! This is my elbow!\" (touches it)")),
+        T("Colours and everyday objects", S("3-4",
+          "Zara (fictional, age 3) calls a green cup 'blue'.",
+          "Put a green cup and a blue cup side by side, name each and ask her to find 'something green' in the room.",
+          "Show a colour chart and say the colour names.",
+          "Tell her 'It's green' once and continue.",
+          "Make her name colours in front of the class until she is correct.",
+          "comparing colours side by side with real objects", "Colour hunt: find three green things in the classroom.",
+          "\"Green! The leaf is green too!\"")),
+        T("Weather and seasons", S("7-8",
+          "Kiran (fictional, age 8) says people are feeling 'hot' in a picture of the rainy season.",
+          "Ask him to describe what people wear and do in the picture, then act out dressing for rain and for sun.",
+          "Show a seasons poster and name each season.",
+          "Say 'It's rainy' and move on.",
+          "Ask him to learn the season names by heart for tomorrow.",
+          "linking weather to clothing and daily life", "Keep a weather chart for a week with a picture each day.",
+          "\"It rains, so they wear raincoats!\"")),
+        T("Cleanliness and hygiene", S("3-4",
+          "Asha (fictional, age 4) wipes her hands on her clothes instead of washing them before snack.",
+          "Model handwashing with soap and water, sing a 20-second song and let her practise with you.",
+          "Remind her 'wash hands' from across the room.",
+          "Give her a tissue and let it go.",
+          "Say 'You are dirty! Go away until you wash.'",
+          "modelling and practising each handwashing step", "Make a handwashing steps picture chart with her.",
+          "\"Wash, rub, rinse! Clean hands!\"")),
+        T("Family and community", S("5-6",
+          "Dhruv (fictional, age 6) says his family is only 'mama and me' and asks if that is a real family.",
+          "Say all families look different and invite him to draw the people who live with or help him.",
+          "Read a story about a big family.",
+          "Say 'Yes' and move on.",
+          "Say 'A family has a mother, a father and children.'",
+          "welcoming every kind of family", "Make a class 'Our families' wall with each learner's drawing.",
+          "\"I have mama and my neighbour aunty! I'll draw them.\"")),
+        T("Identifying fruits and vegetables", S("3-4",
+          "Sia (fictional, age 3) says a carrot is a fruit.",
+          "Let her look, touch and (if safe) taste real items, then sort them into baskets, talking about sweet and crunchy.",
+          "Tell her 'Carrots are vegetables' and show a picture.",
+          "Ask her to guess a few more items.",
+          "Say 'Wrong! Carrots are not fruit.'",
+          "exploring real items with the senses before sorting", "Sort 6 items into fruit and vegetable baskets.",
+          "\"Carrot goes with the vegetables!\""))
+      ]},
+      { id: "sci", name: "Science", icon: "&#128300;", topics: [
+        T("Living and non-living things", S("5-6",
+          "Yash (fictional, age 5) says a cloud is alive because it moves.",
+          "Ask what living things do (eat, grow, breathe) and check a cloud, a plant and a pebble against a chart.",
+          "Tell him 'Clouds are non-living.'",
+          "Say 'Well, think again.'",
+          "Say 'Don't be silly, clouds can't be alive.'",
+          "checking real things against what living things do", "Sort 8 pictures into living and non-living.",
+          "\"Plants grow, but the cloud doesn't eat. Non-living!\"")),
+        T("Senses and observations", S("3-4",
+          "Leela (fictional, age 4) wants to taste the blue paint when asked to 'observe' it.",
+          "Offer safe items to look at, smell, listen to and feel, naming the sense used each time.",
+          "Say 'We only look in science' and put the paint away.",
+          "Say 'No, don't taste it' without offering anything else.",
+          "Scold her loudly in front of everyone.",
+          "using each sense safely, with named examples", "Mystery bag: guess an object by touch alone.",
+          "\"I smell the flower! I see yellow!\"")),
+        T("Floating and sinking", S("5-6",
+          "Rahul (fictional, age 6) predicts a big cork will sink and a small coin will float.",
+          "Let him test both in water, note what happens and ask what he notices.",
+          "Tell him 'The cork floats, the coin sinks.'",
+          "Say 'Think harder' and let him guess again.",
+          "Ask him to memorise a list of things that float.",
+          "predicting, testing and noticing what happens", "Sort 8 objects into float and sink after testing.",
+          "\"The cork floats! Big things can float!\"")),
+        T("Light and shadows", S("5-6",
+          "Mina (fictional, age 5) says her shadow is gone when she is indoors.",
+          "Use a torch and her hand to make shadows, moving the torch nearer and further away to see changes.",
+          "Show a picture of a shadow outside.",
+          "Say 'Shadows need sun' and end the talk.",
+          "Say 'Your shadow is always there, just look.'",
+          "making shadows with a torch and noticing the changes", "Trace her shadow outdoors in the morning and at noon.",
+          "\"My shadow! It gets big when the light is near!\"")),
+        T("Basic properties of materials", S("7-8",
+          "Sam (fictional, age 7) says a metal spoon is soft because it feels smooth.",
+          "Give him a spoon, a sponge and a stone to bend, squeeze and press, then compare hard/soft and rough/smooth.",
+          "Read out a list of material words.",
+          "Tell him 'Metal is hard.'",
+          "Say 'Smooth and soft are the same, don't mix them up.'",
+          "testing materials by touch and sorting by property", "Choose the best material for a raincoat and say why.",
+          "\"Smooth but hard! The sponge is soft.\"")),
+        T("Simple cause-and-effect activities", S("7-8",
+          "Pooja (fictional, age 8) drops a ball and says it bounces 'because it wants to'.",
+          "Ask her to predict, then drop different balls from different heights and compare.",
+          "Tell her that bouncing depends on the ball and the floor.",
+          "Say 'Balls don't want things' and move on.",
+          "Tell her to write the cause in her notebook without trying it.",
+          "predicting and testing to find causes", "Change one thing, such as the drop height, and see what changes.",
+          "\"Higher drop, higher bounce! The heavy ball bounced less.\""))
+      ]},
+      { id: "gk", name: "General Knowledge", icon: "&#127758;", topics: [
+        T("Days of the week", S("5-6",
+          "Imran (fictional, age 6) knows Monday and Sunday but mixes up the order of the middle days.",
+          "Put seven day cards in a row with a daily picture (school, play) and let him order them and read them.",
+          "Chant the days again as a class.",
+          "Say 'Wednesday comes after Tuesday' and move on.",
+          "Ask him to write the days ten times.",
+          "ordering the days with cards and daily routine", "Ask 'What comes after Tuesday?' using the cards.",
+          "\"Monday, Tuesday, Wednesday... I got it!\"")),
+        T("Months of the year", S("7-8",
+          "Anika (fictional, age 8) names the months but cannot say which one comes before August.",
+          "Make a 12-month wheel, mark her birthday, a festival and a season, and ask her to find the month before.",
+          "Recite the months quickly in order.",
+          "Tell her 'July.'",
+          "Say 'You should know this by now' and move on.",
+          "using a calendar with personal events", "Ask which month comes after her birthday and how many months to a festival.",
+          "\"July! Before August, after June!\"")),
+        T("Community helpers", S("3-4",
+          "Bobby (fictional, age 4) says a firefighter 'sells vegetables'.",
+          "Show pictures and props (hat, hose), act out the work of a firefighter and match each helper to what they do.",
+          "Show a helper poster and read the names.",
+          "Say 'Not that. Try again.'",
+          "Laugh and say 'That's wrong!' to the class.",
+          "matching helpers to their tools and work", "Role-play a doctor, a teacher and a vegetable seller.",
+          "\"Firefighters put out fires!\"")),
+        T("Transport and road safety", S("5-6",
+          "Gita (fictional, age 6) says it is fine to cross when the road looks empty.",
+          "Role-play with a toy road: stop, look right and left, listen, then cross at the zebra crossing with a grown-up.",
+          "Say 'Be careful on roads' without any details.",
+          "Show a frightening picture of an accident.",
+          "Tell her she will be hurt if she doesn't listen.",
+          "practising stop, look and listen at a crossing", "Sort vehicles into land, water and air and match road signs.",
+          "\"Stop, look, listen, then cross with a grown-up!\"")),
+        T("Important everyday objects", S("3-4",
+          "Joy (fictional, age 3) uses a toothbrush as a comb.",
+          "Show a toothbrush and a comb, demonstrate and name each, then let him use real ones in play.",
+          "Show pictures of objects and name them.",
+          "Take the toothbrush away.",
+          "Say 'That's wrong, don't be silly.'",
+          "showing real objects and how they are used", "Match 4 objects with where they are used (bathroom, kitchen).",
+          "\"Toothbrush for teeth, comb for hair!\""))
+      ]}
+    ];
+
+    /* Index every scenario by id and add titles */
+    var SCN = {};
+    (function () {
+      var n = 0;
+      SUBJECTS.forEach(function (s) {
+        s.topics.forEach(function (t, j) {
+          t.scenarios.forEach(function (sc, k) {
+            sc.id = s.id + "_" + j + "_" + k;
+            sc.n = n++;
+            sc.subject = s.name;
+            sc.topic = t.name;
+            sc.title = s.name + ": " + t.name;
+            SCN[sc.id] = sc;
+          });
+        });
+      });
+    })();
+
+    var SUBJ_REPLIES = {
+      nochange: "\"Hmm... okay.\" (tries again but is still unsure)",
+      misconception: "\"I don't know... I'll just say anything.\" (looks away, upset)"
+    };
+    var SUBJ_GOOD = ["show", "touch", "real", "object", "picture", "act out", "role-play", "together", "model", "sing", "play", "sort", "try", "wait", "fold", "trace", "compare", "hands-on", "draw", "let her", "let him", "let them"];
+    var SUBJ_BAD = ["wrong", "faster", "hurry", "memorise", "memorize", "ten times", "scold", "silly", "test him", "test her", "just tell", "careless", "sit down"];
+
+    function bandLabel(b) { return b.replace("-", "\u2013") + " years"; }
+
+    /* Predefined feedback rules (illustrative) */
+    function subjectFeedback(sc, outcome) {
+      var k = sc.k;
+      if (outcome === "progress") {
+        return {
+          why: "The learner could act on the key idea (" + k + "), so the next attempt went better.",
+          wentWell: "Your response is hands-on and suits this age band. It builds on " + k + " while the learner does the thinking.",
+          improve: "Ask the learner to explain in their own words how they know, to check understanding and not only the steps.",
+          next: sc.next
+        };
+      }
+      if (outcome === "nochange") {
+        return {
+          why: "The learner heard or saw something related, but not a way to use the key idea (" + k + "), so the same difficulty remained.",
+          wentWell: "You stayed calm and kept the learner involved.",
+          improve: "Link your response more directly to " + k + ". Let the learner do or handle something, instead of only listening.",
+          next: sc.next
+        };
+      }
+      return {
+        why: "The response added pressure or moved away from the key idea (" + k + "), which can strengthen the mistake or lower confidence.",
+        wentWell: "You tried to help the learner move forward.",
+        improve: "Slow down, avoid pressure or correcting without showing, and return to " + k + ".",
+        next: "Pause, reassure the learner, and then try this: " + sc.next
+      };
+    }
+
+    function evalSubject(text) {
+      var t = text.toLowerCase();
+      var good = findWords(t, SUBJ_GOOD), bad = findWords(t, SUBJ_BAD);
+      var outcome = "nochange";
+      if (bad.length > good.length) outcome = "misconception";
+      else if (good.length >= 2) outcome = "progress";
+      return { outcome: outcome, good: good, bad: bad };
+    }
+
+    /* ---------------- SUBJECT SCREENS ---------------- */
+    var curSubject = null, curBand = "all", currentScn = null, viewingId = null;
+
+    function showSubjects() {
+      if (!requireRole("facilitator")) return;
+      var h = "";
+      SUBJECTS.forEach(function (s) {
+        var n = 0;
+        s.topics.forEach(function (t) { n += t.scenarios.length; });
+        h += '<button class="card step-card pick" onclick="showTopics(\'' + s.id + '\', \'all\')">' +
+          '<div class="icon-circle subj-icon">' + s.icon + "</div><h3>" + esc(s.name) + "</h3>" +
+          '<p class="muted">' + s.topics.length + " topics, " + n + " scenarios</p></button>";
+      });
+      $("subjectGrid").innerHTML = h;
+      showView("view-subjects");
+    }
+
+    function showTopics(id, band) {
+      if (!requireRole("facilitator")) return;
+      curSubject = SUBJECTS.find(function (s) { return s.id === id; });
+      curBand = band;
+      var h = '<div class="page-head"><div><h2>' + curSubject.icon + " " + esc(curSubject.name) + "</h2>" +
+        '<p class="muted">Choose an age band (optional filter), then a topic card.</p></div>' +
+        '<button class="btn btn-light" onclick="showSubjects()">All subjects</button></div>' +
+        '<div class="chips">';
+      ["all"].concat(AGE_BANDS).forEach(function (b) {
+        h += '<button class="chip' + (b === curBand ? " active" : "") + '" onclick="showTopics(\'' + id + "', '" + b + '\')">' +
+          (b === "all" ? "All ages" : bandLabel(b)) + "</button>";
+      });
+      h += '</div><div class="grid3">';
+      var shown = 0;
+      curSubject.topics.forEach(function (t, j) {
+        var list = t.scenarios.filter(function (sc) { return curBand === "all" || sc.band === curBand; });
+        if (!list.length) return;
+        shown++;
+        h += '<button class="card step-card pick" id="topic' + j + '" onclick="showScenarios(' + j + ')"><h3>' + esc(t.name) + "</h3>" +
+          list.map(function (sc) { return '<span class="badge badge-age">' + bandLabel(sc.band) + "</span>"; }).join("") +
+          "</button>";
+      });
+      h += "</div>";
+      if (!shown) h += '<p class="empty">No topics in this age band for this subject yet.</p>';
+      h += '<div id="scnPanel"></div>';
+      $("topicsContent").innerHTML = h;
+      showView("view-topics");
+    }
+
+    function showScenarios(j) {
+      var t = curSubject.topics[j];
+      var list = t.scenarios.filter(function (sc) { return curBand === "all" || sc.band === curBand; });
+      document.querySelectorAll(".pick.selected").forEach(function (e) { e.classList.remove("selected"); });
+      $("topic" + j).classList.add("selected");
+      var h = '<div class="card" style="margin-top:20px;"><h3>' + esc(t.name) + ": choose a learning scenario</h3>";
+      list.forEach(function (sc) {
+        h += '<div class="recent-item"><span><span class="badge badge-age">' + bandLabel(sc.band) + "</span> " +
+          esc(sc.sit.split(". ")[0]) + '</span><button class="btn btn-teal btn-small" onclick="openScenario(\'' + sc.id + '\')">Start scenario</button></div>';
+      });
+      $("scnPanel").innerHTML = h + "</div>";
+      $("scnPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function openScenario(id) {
+      if (!requireRole("facilitator")) return;
+      var sc = SCN[id];
+      currentScn = sc;
+      $("practiceSub").textContent = sc.subject + " > " + sc.topic + " | Suggested age band: " + bandLabel(sc.band) + " (proposed, to be confirmed with SparkL)";
+      $("scenarioTitle").textContent = sc.title + " (" + bandLabel(sc.band) + ")";
+      $("scenarioText").textContent = sc.sit + " You are the facilitator. How do you respond?";
+      $("scenarioArt").innerHTML = '<div class="sim-row"><div class="avatar">' + avatarSvg("confused") + "</div>" +
+        '<p class="muted">Fictional learner (illustration). Illustrative scenario, not an official SparkL teaching method.</p></div>';
+      var html = "";
+      for (var i = 0; i < 4; i++) {
+        var idx = (i + sc.n) % 4;     // rotate so the best option is not always first
+        html += '<label class="option"><input type="radio" name="response" value="s' + idx + '" onchange="toggleCustom()">' +
+          "<span>" + esc(sc.opts[idx]) + "</span></label>";
+      }
+      html += '<label class="option"><input type="radio" name="response" value="custom" onchange="toggleCustom()"><span>Type my own response</span></label>';
+      $("optionsList").innerHTML = html;
+      $("customText").value = "";
+      $("customBox").classList.add("hidden");
+      $("practiceError").textContent = "";
+      showView("view-practice");
+    }
+
+    function cancelPractice() {
+      if (currentScn && curSubject) showTopics(curSubject.id, curBand);
+      else showDashboard();
+    }
+
+    function practiseAgain() {
+      var a = getAttempts().find(function (x) { return x.id === viewingId; });
+      if (a && a.scenarioId && SCN[a.scenarioId]) openScenario(a.scenarioId);
+      else startPractice();
+    }
+
+    function submitSubjectPractice() {
+      var chosen = document.querySelector('input[name="response"]:checked');
+      if (!chosen) { $("practiceError").textContent = "Please choose a teaching response."; return; }
+      var sc = currentScn, text, type, key, fb;
+      if (chosen.value === "custom") {
+        var typed = $("customText").value.trim();
+        if (typed === "") { $("practiceError").textContent = "Please type your custom response."; return; }
+        var r = evalSubject(typed);
+        key = r.outcome; text = typed; type = "Custom response";
+        fb = subjectFeedback(sc, key);
+        if (r.good.length) fb.wentWell += " Words like " + quoteList(r.good) + " point to hands-on, supportive teaching.";
+        if (r.bad.length) fb.improve += " Words like " + quoteList(r.bad) + " suggest pressure on the learner.";
+      } else {
+        var i = parseInt(chosen.value.slice(1), 10);
+        text = sc.opts[i]; key = OPT_OUTCOMES[i]; type = "Selected option";
+        fb = subjectFeedback(sc, key);
+      }
+      var s = getSession();
+      var attempt = {
+        id: Date.now() * 1000 + Math.floor(Math.random() * 1000),
+        facilitator: s.name,
+        date: new Date().toLocaleString(),
+        scenarioTitle: sc.title + " (" + sc.band + " yrs)",
+        subject: sc.subject, topic: sc.topic, ageBand: sc.band, scenarioId: sc.id,
+        responseText: text, responseType: type, outcome: key,
+        learnerReply: key === "progress" ? sc.reply : SUBJ_REPLIES[key],
+        why: fb.why, wentWell: fb.wentWell, improve: fb.improve, next: fb.next,
+        expertNote: "", expertCriteriaNote: "", expertName: "", expertDate: ""
+      };
+      var list = getAttempts();
+      list.push(attempt);
+      saveAttempts(list);
+      showScorecard(attempt.id);
+    }
+
+    /* ---------------- START ---------------- */
+    $("heroArt").innerHTML = heroSvg();
+    $("loginArt").innerHTML = loginSvg();
+    showHome();
+  </script>
+<style>
+body{background:linear-gradient(180deg,#e8f6f5,var(--bg) 320px)}.card{border-radius:16px;box-shadow:0 6px 20px #0b254512}
+.btn{border-radius:10px;margin:3px}.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:14px 0}
+.cg .card{margin:0}.cg svg,.chart{width:100%;border-radius:10px}.big{font-size:30px;font-weight:700;color:var(--navy)}
+.medal{font-size:40px;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffe7a3,#13a89e)}.locked{opacity:.55}.locked .medal{filter:grayscale(1)}
+.meter{height:10px;background:var(--border);border-radius:9px;overflow:hidden;margin-bottom:10px}.meter i{display:block;height:100%;background:var(--teal)}
+dialog{margin:auto;border:0;border-radius:16px;padding:22px;width:min(92vw,420px)}dialog::backdrop{background:#0b2545aa}
+select,input{max-width:100%;width:100%;padding:9px}input[type=radio],input[type=checkbox]{width:auto}
+@media(max-width:600px){main{padding:14px 10px 50px}}
+@media print{.topbar,header,.noprint{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<dialog id="pick"><h3>Select your SparkL centre</h3><select id="pickSel" aria-label="Centre"></select><p><button class="btn btn-teal" id="pickOk">Start</button><button class="btn btn-light" onclick="$('pick').close()">Cancel</button></p></dialog>
+<script>
+var NAMES=["Aarav","Anaya","Vihaan","Diya","Kabir","Meera","Arjun"],DEMO="sparkl123",SCORE={progress:100,nochange:50,misconception:0},centre="",t0=0,draft=false;
+var BASE=["Shantinagar","Nanjappa Circle","Siddapura Road","Srirampura","Jalahalli","Adugodi Quarters"];
+function centres(){return BASE.concat("Malleshwaram")}
+function me(){return getSession().name}
+function myCentre(){var v=localStorage.getItem("sparklCentre:"+me());return v==="7"?6:+v||0}
+function options(sel){return centres().map(function(n,i){return '<option value="'+i+'"'+(i===sel?" selected":"")+">"+esc(n)+"</option>"}).join("")}
+var main=document.querySelector("main");
+["centres","sessions","analytics","badges","report","about"].forEach(function(v){var s=document.createElement("section");s.id="view-"+v;s.className="view hidden";main.appendChild(s)});
+
+/* Login: seven demo profiles */
+$("nameInput").insertAdjacentHTML("afterend",'<div id="facBox"><select id="who" aria-label="Facilitator login ID">'+NAMES.map(function(n,i){return '<option value="'+n+'">SPK-F0'+(i+1)+" · "+n+"</option>"}).join("")+'</select><label class="label" for="pw">Password</label><input type="password" id="pw" autocomplete="off"><label><input type="checkbox" onchange="$(\'pw\').type=this.checked?\'text\':\'password\'"> Show password</label><label class="label" for="cen">Your centre</label><select id="cen"></select></div>');
+document.querySelector("#view-login p.muted").textContent="Choose your facilitator profile. Founder review is a separate demo view.";
+function loadCentre(){var v=localStorage.getItem("sparklCentre:"+$("who").value);$("cen").innerHTML=options(+v||0)}
+$("who").onchange=loadCentre;
+var oRole=selectRole;selectRole=function(r){oRole(r);var f=r==="facilitator";$("facBox").classList.toggle("hidden",!f);$("nameInput").classList.toggle("hidden",f);$("nameLabel").textContent=f?"Facilitator login ID":"Founder name";if(f)loadCentre()};
+var oLogin=login;login=function(){if(selectedRole==="facilitator"){if($("pw").value!==DEMO){$("loginError").textContent="Incorrect demo password.";return}
+localStorage.setItem("sparklCentre:"+$("who").value,$("cen").value);$("nameInput").value=$("who").value;$("pw").value=""}oLogin()};
+
+/* Navigation */
+var oNav=renderNav;renderNav=function(){oNav();var s=getSession(),b=function(f,t){return '<button class="nav-btn" onclick="'+f+'">'+t+"</button>"},h=b("showCentres()","Centres");
+if(s&&s.role==="facilitator")h+=b("showSessions()","My Sessions")+b("showAnalytics()","📊 Analytics")+b("showBadges()","🏅 Badges")+b("showReport()","📄 My Report");
+$("nav").insertAdjacentHTML("beforeend",h+b("showView('view-about')","About"))};
+function page(v,h){$("view-"+v).innerHTML=h;showView("view-"+v)}
+
+/* Centres */
+function art(i){var c=["#13a89e","#13315c","#1e8e5a","#0e8a81","#2b6cb0","#b7791f","#6b46c1"][i];return '<svg viewBox="0 0 240 110" role="img" aria-label="School illustration"><rect width="240" height="110" fill="#e8f6f5"/><circle cx="'+(30+i*8)+'" cy="24" r="13" fill="#f6c453"/><path d="M60 50L120 18l60 32z" fill="#0b2545"/><rect x="70" y="50" width="100" height="46" fill="'+c+'"/><path d="M110 96V70h20v26M80 62h18v14H80zm62 0h18v14h-18z" fill="#fff"/><rect y="96" width="240" height="14" fill="#b9dfc4"/></svg>'}
+function showCentres(){var s=getSession(),f=s&&s.role==="facilitator",o=s&&s.role==="expert";page("centres",'<h2>Our SparkL Centres</h2><p class="muted">Addresses and other details: to be confirmed.</p><div class="cg">'+centres().map(function(n,i){return '<div class="card"'+(o?' style="cursor:pointer" onclick="showCentreProgress('+i+')"':"")+'>'+art(i)+"<h3>"+esc(n)+"</h3><p>Explore this centre's practice activities.</p>"+(f?'<button class="btn btn-teal" onclick="choose('+i+')">'+(myCentre()===i?"✓ Your centre":"Select Centre")+"</button>":"")+(o?'<button class="btn btn-teal">View progress</button>':"")+"</div>"}).join("")+"</div>")}
+/* Founder: progress of the facilitators at one centre */
+function centreLog(i){return getAttempts().filter(function(a){return a.centre===centres()[i]}).sort(function(a,b){return a.id-b.id})}
+function summary(m){var n=function(o){return m.filter(function(a){return a.outcome===o}).length},l=m[m.length-1];
+return "<p>Completed sessions: <b>"+m.length+"</b><br>Average score: <b>"+(m.length?avg(m)+"%":"–")+"</b><br>Progress: <b>"+n("progress")+"</b><br>No Change: <b>"+n("nochange")+"</b><br>Stronger Misconception: <b>"+n("misconception")+"</b><br>Latest activity: <b>"+(l?esc(l.scenarioTitle+", "+l.date):"None")+"</b></p>"}
+function showCentreProgress(i){if(!requireRole("expert"))return;var at=centreLog(i),
+people=NAMES.filter(function(n){var v=localStorage.getItem("sparklCentre:"+n);return (v!==null&&(v==="7"?6:+v)===i)||at.some(function(a){return a.facilitator===n})});
+page("centres",'<p><button class="btn btn-light" onclick="showCentres()">Back to centres</button></p><h2>'+esc(centres()[i])+"</h2>"+(at.length?NOTE:'<p class="card">No practice records are available for this centre yet.</p>')+
+'<div class="cg">'+(people.map(function(n){return card(esc(n),summary(at.filter(function(a){return a.facilitator===n}))+'<button class="btn btn-teal btn-small" onclick="showFacilitatorProgress('+i+",'"+n+"')\">View history</button>")}).join("")||'<p class="card">No facilitators are associated with this centre yet.</p>')+"</div>")}
+function showFacilitatorProgress(i,n){if(!requireRole("expert"))return;var m=centreLog(i).filter(function(a){return a.facilitator===n});
+page("centres",'<p><button class="btn btn-light" onclick="showCentreProgress('+i+')">Back to centre</button> <button class="btn btn-light" onclick="showCentres()">Back to centres</button></p><h2>'+esc(n)+" · "+esc(centres()[i])+"</h2>"+(m.length?'<div class="cg">'+card("Summary",summary(m))+card("Weekly trend (average score)",weekly(m))+card("Subject-wise",meters(group(m,subj)))+card("Skill-wise",meters(group(m,skill)))+'</div><h3>Practice history</h3><div class="cg">'+m.slice().reverse().map(function(a){return card(esc(a.scenarioTitle),'<p class="muted">'+esc(a.date)+"</p><p>"+esc(subj(a)+" / "+skill(a))+"<br>Score: "+SCORE[a.outcome]+"</p>"+badgeFor(a.outcome)+'<p><button class="btn btn-teal btn-small" onclick="openReview('+a.id+')">Open</button></p>')}).join("")+"</div>":'<p class="card">No practice records are available for this facilitator at this centre yet.</p>'))}
+function choose(i){localStorage.setItem("sparklCentre:"+me(),i);showCentres()}
+function ask(go){if(!requireRole("facilitator"))return;$("pickSel").innerHTML=options(myCentre());$("pickOk").onclick=function(){var i=+$("pickSel").value;localStorage.setItem("sparklCentre:"+me(),i);centre=centres()[i];$("pick").close();go();t0=Date.now();draft=true;$("practiceSub").textContent+=" | Centre: "+centre};$("pick").showModal()}
+var oStart=startPractice;startPractice=function(){ask(oStart)};
+var oOpen=openScenario;openScenario=function(id){ask(function(){oOpen(id)})};
+var oCard=showScorecard;showScorecard=function(id){var l=getAttempts(),a=l.find(function(x){return x.id===id});if(draft&&a&&!a.centre){draft=false;a.centre=centre;a.duration=Math.round((Date.now()-t0)/1000);saveAttempts(l)}oCard(id)};
+
+/* Data helpers: every figure comes from the signed-in facilitator's saved attempts */
+function when(a){return new Date(a.id>1e14?a.id/1000:a.id)}
+function subj(a){return a.subject||"Mathematics"}
+function skill(a){return a.topic||"Early number sense"}
+function avg(l){return l.length?Math.round(l.reduce(function(t,a){return t+SCORE[a.outcome]},0)/l.length):0}
+function group(l,key){var g={};l.forEach(function(a){var k=key(a);(g[k]=g[k]||[]).push(a)});return g}
+function meters(g){return Object.keys(g).map(function(k){return "<div>"+esc(k)+" <b>"+avg(g[k])+'%</b> <small class="muted">('+g[k].length+')</small><div class="meter"><i style="width:'+avg(g[k])+'%"></i></div></div>'}).join("")||'<p class="muted">No data yet.</p>'}
+function line(v,labels,title){if(!v.length)return '<p class="muted">Complete a practice to see this graph.</p>';var x=function(i){return v.length<2?170:30+i*290/(v.length-1)},y=function(n){return 120-n},s='<svg class="chart" viewBox="0 0 340 145" role="img" aria-label="'+title+": "+v.join(", ")+'">';
+[0,50,100].forEach(function(n){s+='<path d="M28 '+y(n)+'H330" stroke="#dbe3ec"/><text x="2" y="'+(y(n)+3)+'" font-size="9">'+n+"</text>"});
+s+='<polyline fill="none" stroke="#13a89e" stroke-width="3" points="'+v.map(function(n,i){return x(i)+","+y(n)}).join(" ")+'"/>';
+v.forEach(function(n,i){s+='<circle cx="'+x(i)+'" cy="'+y(n)+'" r="4" fill="#0b2545"/>';if(labels)s+='<text x="'+x(i)+'" y="138" font-size="9" text-anchor="middle">'+labels[i]+"</text>"});return s+"</svg>"}
+function weekly(m){var g=group(m,function(a){var d=when(a);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getTime()}),k=Object.keys(g).sort().slice(-6);
+return line(k.map(function(w){return avg(g[w])}),k.map(function(w){return new Date(+w).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}),"Weekly average score")}
+function badges(m){var seen={},up=0;m.forEach(function(a){var k=a.scenarioTitle;if(k in seen&&SCORE[a.outcome]>seen[k])up=1;seen[k]=SCORE[a.outcome]});
+var days=Object.keys(group(m,function(a){return when(a).toDateString()})).length,custom=m.filter(function(a){return a.responseType==="Custom response"&&a.outcome==="progress"}).length;
+return [["🌱","First Practice","Complete 1 practice session",m.length,1],["🔥","Consistency Star","Practise on 3 different days",days,3],["🧭","Scenario Explorer","Try 5 different scenarios",Object.keys(seen).length,5],["📈","Improvement Star","Score higher when repeating a scenario",up,1],["💡","Teaching Thinker","Get Progress with 3 of your own typed responses",custom,3],["🏆","Practice Champion","Complete 20 sessions with an average of 70% or more",avg(m)>=70?m.length:Math.min(m.length,19),20]]}
+function badgeCards(list){return '<div class="cg">'+list.map(function(b){var ok=b[3]>=b[4];return '<div class="card'+(ok?"":" locked")+'"><div class="medal">'+b[0]+"</div><h3>"+b[1]+"</h3><p>"+b[2]+"</p><b>"+(ok?"✅ Unlocked":"🔒 Locked · "+Math.min(b[3],b[4])+"/"+b[4])+"</b></div>"}).join("")+"</div>"}
+function stats(l){return '<div class="cg">'+l.map(function(c){return '<div class="card"><p class="muted">'+c[0]+'</p><div class="big">'+c[1]+"</div></div>"}).join("")+"</div>"}
+var NOTE='<p class="muted">Score per session: Progress 100, No Change 50, Stronger Misconception 0. Skills are grouped by scenario topic.</p>';
+function card(t,h){return '<div class="card"><h3>'+t+"</h3>"+h+"</div>"}
+
+function showAnalytics(){if(!requireRole("facilitator"))return;var m=myAttempts();page("analytics","<h2>Performance analytics: "+esc(me())+"</h2>"+NOTE+stats([["Sessions completed",m.length],["Average score",m.length?avg(m)+"%":"–"]])+'<div class="cg">'+card("Weekly trend (average score)",weekly(m))+card("Progress over time (each session)",line(m.slice(-20).map(function(a){return SCORE[a.outcome]}),null,"Session scores"))+card("Subject-wise",meters(group(m,subj)))+card("Skill-wise",meters(group(m,skill)))+"</div>")}
+function showBadges(){if(!requireRole("facilitator"))return;page("badges","<h2>Achievement badges</h2>"+badgeCards(badges(myAttempts())))}
+function showReport(){if(!requireRole("facilitator"))return;var m=myAttempts(),n=m.length,h=Math.floor(n/2),g=group(m,subj),k=Object.keys(g),
+list=function(f){var r=k.filter(function(s){return f(avg(g[s]))});return r.length?esc(r.join(", ")):"None yet"},
+diff=n>1?avg(m.slice(-h))-avg(m.slice(0,h)):null,got=badges(m).filter(function(b){return b[3]>=b[4]});
+page("report",'<h2>Personal progress report</h2><p>'+esc(me())+" · "+esc(centres()[myCentre()])+" · "+new Date().toLocaleDateString("en-IN")+'</p><button class="btn btn-navy noprint" onclick="window.print()">Print / Save as PDF</button>'+
+(n?stats([["Completed sessions",n],["Previous score",n>1?SCORE[m[n-2].outcome]:"–"],["Latest score",SCORE[m[n-1].outcome]],["Change: earlier vs recent half",diff==null?"–":(diff>0?"+":"")+diff+" pts"],["Overall average",avg(m)+"%"]])+'<div class="cg">'+card("Strengths (70% or more)",list(function(v){return v>=70}))+card("Needs improvement (below 70%)",list(function(v){return v<70}))+card("Subject-wise progress",meters(g))+card("Weekly trend",weekly(m))+card("Badges earned",got.map(function(b){return b[0]+" "+b[1]}).join("<br>")||"None yet")+"</div>"+NOTE:'<p class="card">No sessions yet. Complete a practice to build your report.</p>'))}
+
+function showSessions(){if(!requireRole("facilitator"))return;page("sessions",'<h2>My Sessions</h2><p class="muted">Saved in this browser only.</p><div class="cg">'+(myAttempts().reverse().map(function(a){return card(esc(a.scenarioTitle),'<p class="muted">'+esc(a.date)+"</p><p>"+esc(a.centre||"Centre not recorded")+"<br>"+esc(subj(a)+" / "+skill(a))+"<br>Score: "+SCORE[a.outcome]+"</p>"+badgeFor(a.outcome)+'<p><button class="btn btn-navy btn-small" onclick="showScorecard('+a.id+')">View Session</button><button class="btn btn-light btn-small" onclick="del('+a.id+')">Delete</button></p>')}).join("")||'<p class="card">No sessions yet.</p>')+"</div>")}
+function del(id){if(confirm("Delete this session?")){saveAttempts(getAttempts().filter(function(a){return a.id!==id}));showSessions()}}
+
+var oDash=showDashboard;showDashboard=function(){oDash();if($("view-dashboard").classList.contains("hidden"))return;var m=myAttempts(),x=$("dx");
+if(!x){$("view-dashboard").insertAdjacentHTML("afterbegin",'<div id="dx"></div>');x=$("dx")}
+x.innerHTML=stats([["Average score",m.length?avg(m)+"%":"–"],["Badges unlocked",badges(m).filter(function(b){return b[3]>=b[4]}).length+" / 6"],["Your centre",esc(centres()[myCentre()])]])+'<p><button class="btn btn-teal" onclick="showAnalytics()">📊 Analytics</button><button class="btn btn-teal" onclick="showBadges()">🏅 Badges</button><button class="btn btn-teal" onclick="showReport()">📄 My Report</button></p>'};
+
+$("view-about").innerHTML='<h2>About SparkL</h2><div class="cg"><div class="card">'+heroSvg()+'<h3>Project SparkL</h3><p>This student prototype is inspired by Project SparkL. It is not an official or endorsed SparkL platform.</p><a href="https://www.projectsparkl.org/" target="_blank" rel="noopener">Official website (needs internet)</a></div><div class="card">'+blocksSvg()+'<h3>Foundational literacy and numeracy</h3><p>Reading with understanding and working with basic numbers support later learning.</p></div><div class="card">'+loginSvg()+'<h3>Practice and feedback</h3><p>Facilitators practise teaching decisions independently with simulated learners and instant feedback.</p></div></div>';
+
+/* Founder: Performance page (centre and topic graphs) */
+var pfPeriod="all",pfPick=null,OUT=[["progress","Progress","#1e8e5a"],["nochange","No Change","#d69e2e"],["misconception","Stronger Misconception","#c0392b"]];
+var pfSec=document.createElement("section");pfSec.id="view-performance";pfSec.className="view hidden";main.appendChild(pfSec);
+function people(l){return Object.keys(group(l,function(a){return a.facilitator}))}
+function plural(n,w){return n+" "+w+(n===1?"":"s")}
+function pfTopics(){var k=SUBJECTS.map(function(s){return s.name});getAttempts().forEach(function(a){if(k.indexOf(subj(a))<0)k.push(subj(a))});return k}
+function pfData(){var d=new Date();d.setHours(0,0,0,0);if(pfPeriod==="week")d.setDate(d.getDate()-(d.getDay()+6)%7);else d.setDate(1);return getAttempts().filter(function(a){return pfPeriod==="all"||when(a)>=d})}
+function pfSeg(w,c){return '<i style="display:block;width:'+w+"%"+(c?";border-radius:0;background:"+c:"")+'"></i>'}
+function pfRow(type,i,name,value,segments){var on=pfPick&&pfPick.type===type&&pfPick.name===name;return '<button type="button" onclick="pfSelect(\''+type+"',"+i+')" aria-pressed="'+!!on+'" title="'+esc(name+": "+value)+'" style="display:block;width:100%;text-align:left;border:0;border-radius:8px;padding:8px;font:inherit;color:inherit;cursor:pointer;background:'+(on?"#e8f6f5":"none")+'"><span style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>'+esc(name)+"</b><span>"+value+'</span></span><span class="meter" style="display:flex">'+segments+"</span></button>"}
+function pfGraph(title,type,names,g,num,label,scale){var max=scale||Math.max.apply(null,[1].concat(names.map(function(n){return num(g[n]||[])})));return card(title,names.map(function(n,i){var l=g[n]||[];return pfRow(type,i,n,l.length?label(l):"No data",pfSeg(l.length?num(l)*100/max:0))}).join(""))}
+function pfCounts(l){return OUT.map(function(o){return l.filter(function(a){return a.outcome===o[0]}).length})}
+function pfOutText(l){var c=pfCounts(l);return OUT.map(function(o,j){return o[1]+": "+c[j]}).join(" · ")}
+function pfOutBar(l){var c=pfCounts(l);return OUT.map(function(o,j){return l.length?pfSeg(c[j]*100/l.length,o[2]):""}).join("")}
+function pfOutcomes(all,names,g){return card("Practice Outcomes",'<p>'+OUT.map(function(o){return '<span style="display:inline-block;margin-right:14px"><span style="display:inline-block;width:12px;height:12px;background:'+o[2]+'"></span> '+o[1]+"</span>"}).join("")+'</p><div style="padding:8px"><b>All topics</b><br>'+pfOutText(all)+'<span class="meter" style="display:flex">'+pfOutBar(all)+"</span></div>"+names.map(function(n,i){var l=g[n]||[];return pfRow("topic",i,n,l.length?pfOutText(l):"No data",pfOutBar(l))}).join(""))}
+function pfTable(title,head,g){return "<h3>"+title+'</h3><div class="table-wrap"><table><thead><tr><th>'+head+"</th><th>Sessions</th><th>Average</th></tr></thead><tbody>"+Object.keys(g).map(function(k){return "<tr><td>"+esc(k)+"</td><td>"+g[k].length+"</td><td>"+avg(g[k])+"%</td></tr>"}).join("")+"</tbody></table></div>"}
+function pfDetail(all){var c=pfPick.type==="centre",l=all.filter(function(a){return (c?a.centre:subj(a))===pfPick.name}),open=c?'<p><button class="btn btn-teal" onclick="showCentreProgress('+centres().indexOf(pfPick.name)+')">Open centre details</button></p>':"";
+return '<div id="pfDetail">'+card(esc(pfPick.name)+": detailed results",(l.length?stats([["Completed sessions",l.length],["Average score",avg(l)+"%"],["Facilitators",people(l).length]])+"<p>"+pfOutText(l)+"</p>"+pfTable("Facilitators","Facilitator",group(l,function(a){return a.facilitator}))+(c?pfTable("Topics","Topic",group(l,subj)):pfTable("Centres","Centre",group(l,function(a){return a.centre||"Centre not recorded"}))+pfTable("Topics within this area","Topic",group(l,skill))):"<p>No performance data available yet</p>")+open)+"</div>"}
+function drawPerformance(){var all=pfData(),byC=group(all,function(a){return a.centre||""}),byT=group(all,subj),cs=centres(),ts=pfTopics(),score=function(l){return avg(l)+"%"},count=function(l){return l.length};
+pfSec.innerHTML="<h2>Performance</h2>"+NOTE+'<div class="chips">'+[["all","All time"],["week","This week"],["month","This month"]].map(function(p){return '<button class="chip'+(pfPeriod===p[0]?" active":"")+'" onclick="pfFilter(\''+p[0]+'\')">'+p[1]+"</button>"}).join("")+"</div>"+
+(all.length?'<p class="muted">Select a centre or topic bar to see detailed results.</p>'+(pfPick?pfDetail(all):"")+'<div class="cg" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))">'+
+pfGraph("Centre-wise Average Score","centre",cs,byC,avg,score,100)+pfGraph("Completed Sessions by Centre","centre",cs,byC,count,function(l){return plural(l.length,"session")})+
+pfGraph("Topic-wise Average Score","topic",ts,byT,avg,score,100)+pfGraph("Facilitators Practising Each Topic","topic",ts,byT,function(l){return people(l).length},function(l){return plural(people(l).length,"facilitator")})+pfOutcomes(all,ts,byT)+"</div>":'<p class="card">No performance data available yet</p>')}
+function showPerformance(){if(!requireRole("expert"))return;drawPerformance();showView("view-performance")}
+function pfFilter(p){pfPeriod=p;drawPerformance()}
+function pfSelect(type,i){var n=(type==="centre"?centres():pfTopics())[i];pfPick=pfPick&&pfPick.type===type&&pfPick.name===n?null:{type:type,name:n};drawPerformance();if(pfPick&&$("pfDetail"))$("pfDetail").scrollIntoView()}
+var pfNav=renderNav;renderNav=function(){pfNav();var s=getSession(),c=$("nav").querySelector('[onclick="showCentres()"]');if(s&&s.role==="expert"&&c)c.insertAdjacentHTML("afterend",'<button class="nav-btn" onclick="showPerformance()">Performance</button>')};
+window.addEventListener("storage",function(){var s=getSession();if(s&&s.role==="expert"&&!pfSec.classList.contains("hidden"))drawPerformance()});
+
+/* a saved session from the earlier version must match one of the seven profiles */
+var cur=getSession();if(cur&&cur.role==="facilitator"&&NAMES.indexOf(cur.name)<0)localStorage.removeItem(KEY_SESSION);
+renderNav();
+if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(function(){});
+</script>
+<style>.hcards .card{color:var(--text)}.hcards h3{margin-top:10px}</style>
+<script>
+(function(){
+function kid(x,y,c,skin){return '<g transform="translate('+x+' '+y+')"><path d="M-30 80q0-42 30-42t30 42z" fill="'+c+'"/><circle cy="14" r="23" fill="'+skin+'"/><path d="M-24 12q2-30 24-28t24 28q-12-16-24-16T-24 12z" fill="#2b1d16"/><circle cx="-8" cy="15" r="2.5"/><circle cx="8" cy="15" r="2.5"/><path d="M-8 24q8 7 16 0" fill="none" stroke="#7a3b2e" stroke-width="2"/></g>'}
+function svg(label,body){return '<svg viewBox="0 0 440 300" role="img" aria-label="'+label+'"><rect width="440" height="300" rx="22" fill="#e8f6f5"/>'+body+'</svg>'}
+$("heroArt").innerHTML=svg("A facilitator teaching three children in a classroom",
+'<rect y="232" width="440" height="68" fill="#f3d9ae"/><rect x="120" y="28" width="220" height="112" rx="8" fill="#13315c" stroke="#b7791f" stroke-width="7"/><g fill="#fff" font-size="28" font-weight="700"><text x="146" y="74">1 2 3 4 5</text><text x="146" y="118">A B C</text></g><g fill="#f6c453"><circle cx="270" cy="108" r="9"/><circle cx="294" cy="108" r="9"/><circle cx="318" cy="108" r="9"/></g><circle cx="390" cy="50" r="24" fill="#f6c453"/>'+
+'<path d="M50 176v90M82 176v90" stroke="#0b2545" stroke-width="22"/><path d="M38 268h22M72 268h22" stroke="#2b1d16" stroke-width="10" stroke-linecap="round"/>'+'<g transform="translate(66 74) scale(1.3)">'+kid(0,0,"#13a89e","#c98d62")+'<path d="M16 55L58 25" stroke="#c98d62" stroke-width="9" stroke-linecap="round"/></g>'+kid(170,160,"#e26d5a","#d9a074")+kid(260,160,"#2b6cb0","#b97a50")+kid(350,160,"#1e8e5a","#e0ab80")+
+'<rect x="130" y="228" width="270" height="18" rx="6" fill="#a86d3c"/><path d="M148 246v40m232-40v40" stroke="#a86d3c" stroke-width="10"/><g stroke="#fff" stroke-width="2"><path fill="#e26d5a" d="M160 204h24v24h-24z"/><path fill="#f6c453" d="M186 204h24v24h-24z"/><path fill="#13a89e" d="M173 180h24v24h-24z"/></g><path d="M300 228v-14q22-10 36 0 14-10 36 0v14q-22-7-36 0-14-7-36 0z" fill="#fff" stroke="#0b2545" stroke-width="2"/>');
+var cards=[["Practise scenarios","Try classroom situations in five subjects.",blocksSvg()],["Get feedback","See what went well and what to try next.",loginSvg()],["Track progress","Watch scores grow and unlock badges.",svg("Progress chart and badge",'<path d="M50 40v220h340" fill="none" stroke="#0b2545" stroke-width="6"/><g fill="#13a89e"><path d="M80 190h50v66H80z"/><path d="M165 145h50v111h-50z"/><path d="M250 95h50v161h-50z"/></g><circle cx="360" cy="80" r="42" fill="#f6c453"/><text x="360" y="96" font-size="44" text-anchor="middle">★</text>')]];
+$("view-home").insertAdjacentHTML("beforeend",'<div class="cg hcards">'+cards.map(function(c){return '<div class="card">'+c[2]+'<h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>'}).join("")+'</div>');
+})();
+</script>
+<script>
+(function(){
+var K={},add=function(t){t.trim().split("\n").forEach(function(l){var p=l.split("|");K[p[0]]=p[1]})};
+add(`
+Home|ಮುಖಪುಟ
+Login|ಲಾಗಿನ್
+Dashboard|ಡ್ಯಾಶ್‌ಬೋರ್ಡ್
+Start Practice|ಅಭ್ಯಾಸ ಪ್ರಾರಂಭಿಸಿ
+Quick Start Practice|ತ್ವರಿತ ಅಭ್ಯಾಸ
+Subjects|ವಿಷಯಗಳು
+Expert Review|ತಜ್ಞರ ಪರಿಶೀಲನೆ
+Switch Role / Logout|ಪಾತ್ರ ಬದಲಿಸಿ / ಲಾಗ್‌ಔಟ್
+Centres|ಕೇಂದ್ರಗಳು
+About|ನಮ್ಮ ಬಗ್ಗೆ
+My Sessions|ನನ್ನ ಅವಧಿಗಳು
+📊 Analytics|📊 ವಿಶ್ಲೇಷಣೆ
+🏅 Badges|🏅 ಬ್ಯಾಡ್ಜ್‌ಗಳು
+📄 My Report|📄 ನನ್ನ ವರದಿ
+SparkL Facilitator Training and Practice System|SparkL ಸುಗಮಕಾರರ ತರಬೇತಿ ಮತ್ತು ಅಭ್ಯಾಸ ವ್ಯವಸ್ಥೆ
+Practise classroom situations on your own, make your own teaching decisions, and get immediate feedback to help you improve. No waiting for a trainer after every attempt.|ತರಗತಿ ಸನ್ನಿವೇಶಗಳನ್ನು ನೀವೇ ಅಭ್ಯಾಸ ಮಾಡಿ, ಬೋಧನಾ ನಿರ್ಧಾರಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಿ ಮತ್ತು ತಕ್ಷಣದ ಪ್ರತಿಕ್ರಿಯೆ ಪಡೆಯಿರಿ. ಪ್ರತಿ ಪ್ರಯತ್ನದ ನಂತರ ತರಬೇತುದಾರರಿಗಾಗಿ ಕಾಯಬೇಕಿಲ್ಲ.
+Get Started|ಪ್ರಾರಂಭಿಸಿ
+How it works|ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ
+Practise independently|ಸ್ವತಂತ್ರವಾಗಿ ಅಭ್ಯಾಸ ಮಾಡಿ
+Receive immediate feedback|ತಕ್ಷಣದ ಪ್ರತಿಕ್ರಿಯೆ ಪಡೆಯಿರಿ
+Improve through repeated practice|ಪುನರಾವರ್ತಿತ ಅಭ್ಯಾಸದಿಂದ ಸುಧಾರಿಸಿ
+Explore subjects|ವಿಷಯಗಳನ್ನು ನೋಡಿ
+Practise scenarios|ಸನ್ನಿವೇಶಗಳ ಅಭ್ಯಾಸ
+Get feedback|ಪ್ರತಿಕ್ರಿಯೆ ಪಡೆಯಿರಿ
+Track progress|ಪ್ರಗತಿ ಗಮನಿಸಿ
+Select role|ಪಾತ್ರ ಆಯ್ಕೆಮಾಡಿ
+Facilitator|ಸುಗಮಕಾರರು
+Founder|ಸಂಸ್ಥಾಪಕರು
+Founder name|ಸಂಸ್ಥಾಪಕರ ಹೆಸರು
+Facilitator login ID|ಸುಗಮಕಾರರ ಲಾಗಿನ್ ಐಡಿ
+Password|ಪಾಸ್‌ವರ್ಡ್
+Show password|ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ
+Your centre|ನಿಮ್ಮ ಕೇಂದ್ರ
+Practise by Subject|ವಿಷಯವಾರು ಅಭ್ಯಾಸ
+Your progress|ನಿಮ್ಮ ಪ್ರಗತಿ
+Practice history|ಅಭ್ಯಾಸದ ಇತಿಹಾಸ
+Completed attempts|ಪೂರ್ಣಗೊಂಡ ಪ್ರಯತ್ನಗಳು
+Latest outcome|ಇತ್ತೀಚಿನ ಫಲಿತಾಂಶ
+Simulated Classroom|ಅನುಕರಣೆಯ ತರಗತಿ
+SIMULATED LEARNER|ಕಾಲ್ಪನಿಕ ಕಲಿಕಾರ್ಥಿ
+Choose your teaching response|ನಿಮ್ಮ ಬೋಧನಾ ಪ್ರತಿಕ್ರಿಯೆ ಆಯ್ಕೆಮಾಡಿ
+Type your own response|ನಿಮ್ಮದೇ ಪ್ರತಿಕ್ರಿಯೆ ಬರೆಯಿರಿ
+Submit Response|ಪ್ರತಿಕ್ರಿಯೆ ಸಲ್ಲಿಸಿ
+Cancel|ರದ್ದುಮಾಡಿ
+Start|ಪ್ರಾರಂಭಿಸಿ
+Select your SparkL centre|ನಿಮ್ಮ SparkL ಕೇಂದ್ರ ಆಯ್ಕೆಮಾಡಿ
+Practise Again|ಮತ್ತೆ ಅಭ್ಯಾಸ ಮಾಡಿ
+Back to Dashboard|ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಹಿಂತಿರುಗಿ
+Simulated outcome|ಅನುಕರಣೆಯ ಫಲಿತಾಂಶ
+✓ What went well|✓ ಚೆನ್ನಾಗಿ ನಡೆದದ್ದು
+⚠ What could be improved|⚠ ಸುಧಾರಿಸಬಹುದಾದದ್ದು
+➔ Suggested next step|➔ ಮುಂದಿನ ಹೆಜ್ಜೆ
+Practice Scorecard|ಅಭ್ಯಾಸದ ಅಂಕಪಟ್ಟಿ
+Progress|ಪ್ರಗತಿ
+No Change|ಬದಲಾವಣೆ ಇಲ್ಲ
+Stronger Misconception|ತಪ್ಪು ಕಲ್ಪನೆ ಹೆಚ್ಚಾಗಿದೆ
+Mathematics|ಗಣಿತ
+English / Language|ಇಂಗ್ಲಿಷ್ / ಭಾಷೆ
+Science|ವಿಜ್ಞಾನ
+General Knowledge|ಸಾಮಾನ್ಯ ಜ್ಞಾನ
+All subjects|ಎಲ್ಲಾ ವಿಷಯಗಳು
+All ages|ಎಲ್ಲಾ ವಯಸ್ಸು
+Start scenario|ಸನ್ನಿವೇಶ ಪ್ರಾರಂಭಿಸಿ
+Our SparkL Centres|ನಮ್ಮ SparkL ಕೇಂದ್ರಗಳು
+Select Centre|ಕೇಂದ್ರ ಆಯ್ಕೆಮಾಡಿ
+✓ Your centre|✓ ನಿಮ್ಮ ಕೇಂದ್ರ
+Shantinagar|ಶಾಂತಿನಗರ
+Nanjappa Circle|ನಂಜಪ್ಪ ವೃತ್ತ
+Siddapura Road|ಸಿದ್ದಾಪುರ ರಸ್ತೆ
+Srirampura|ಶ್ರೀರಾಂಪುರ
+Jalahalli|ಜಾಲಹಳ್ಳಿ
+Adugodi Quarters|ಆಡುಗೋಡಿ ಕ್ವಾರ್ಟರ್ಸ್
+Malleshwaram|ಮಲ್ಲೇಶ್ವರಂ
+Average score|ಸರಾಸರಿ ಅಂಕ
+Sessions completed|ಪೂರ್ಣಗೊಂಡ ಅವಧಿಗಳು
+Badges unlocked|ಗಳಿಸಿದ ಬ್ಯಾಡ್ಜ್‌ಗಳು
+Weekly trend (average score)|ವಾರದ ಪ್ರವೃತ್ತಿ (ಸರಾಸರಿ ಅಂಕ)
+Weekly trend|ವಾರದ ಪ್ರವೃತ್ತಿ
+Progress over time (each session)|ಕಾಲಕ್ರಮೇಣ ಪ್ರಗತಿ
+Subject-wise|ವಿಷಯವಾರು
+Skill-wise|ಕೌಶಲ್ಯವಾರು
+Achievement badges|ಸಾಧನೆಯ ಬ್ಯಾಡ್ಜ್‌ಗಳು
+✅ Unlocked|✅ ಗಳಿಸಲಾಗಿದೆ
+Personal progress report|ವೈಯಕ್ತಿಕ ಪ್ರಗತಿ ವರದಿ
+Print / Save as PDF|ಮುದ್ರಿಸಿ / PDF ಉಳಿಸಿ
+View Session|ಅವಧಿ ನೋಡಿ
+Delete|ಅಳಿಸಿ
+Reset saved data|ಉಳಿಸಿದ ಮಾಹಿತಿ ಅಳಿಸಿ
+`);
+/* the counting scenario, its choices and feedback */
+var set=function(en,kn){K[en]=kn};
+set(SCENARIO.title,"ವಸ್ತುಗಳನ್ನು ಸರಿಯಾಗಿ ಎಣಿಸುವುದು (ಆರಂಭಿಕ ಸಂಖ್ಯಾ ಜ್ಞಾನ)");
+set(SCENARIO.text,"ಕಲಿಕಾರ್ಥಿ A (ಕಾಲ್ಪನಿಕ, ವಯಸ್ಸು 5) ಮುಂದೆ 7 ಬ್ಲಾಕ್‌ಗಳಿವೆ. ಎಣಿಸುವಾಗ ಕೆಲವನ್ನು ಎರಡು ಬಾರಿ ಮುಟ್ಟಿ, ಕೆಲವನ್ನು ಬಿಟ್ಟು, \"9 ಇವೆ!\" ಎನ್ನುತ್ತಾರೆ. ಮತ್ತೆ ಎಣಿಸಿದಾಗ ಬೇರೆ ಉತ್ತರ ಬರುತ್ತದೆ. ಸುಗಮಕಾರರಾಗಿ ನೀವು ಹೇಗೆ ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತೀರಿ?");
+var T=[["ಪ್ರತಿ ಬ್ಲಾಕ್ ಮುಟ್ಟಿ ಹೊಸ ಗುಂಪಿಗೆ ಸರಿಸುತ್ತಾ ಜೋರಾಗಿ ಎಣಿಸಲು ಹೇಳಿ.","ಪ್ರತಿ ಬ್ಲಾಕ್ ಸರಿಸಿದ್ದರಿಂದ ಯಾವುದನ್ನು ಎಣಿಸಲಾಗಿದೆ ಎಂದು ಕಲಿಕಾರ್ಥಿಗೆ ಸ್ಪಷ್ಟವಾಯಿತು.","ಒಂದು ಸಂಖ್ಯೆಗೆ ಒಂದು ಬ್ಲಾಕ್ ಜೋಡಿಸುವ ಕ್ರಿಯೆಯನ್ನು ನೀಡಿದಿರಿ.","7 ಇವೆ ಎಂದು ಹೇಗೆ ತಿಳಿಯಿತು ಎಂದೂ ಕೇಳಿ.","ಬೇರೆ ಸಂಖ್ಯೆಯ ಬ್ಲಾಕ್‌ಗಳೊಂದಿಗೆ ಇದೇ ವಿಧಾನ ಪ್ರಯತ್ನಿಸಿ."],
+["ಸರಿಯಾದ ಉತ್ತರ ಹೇಳಿ: \"7 ಬ್ಲಾಕ್‌ಗಳಿವೆ.\"","ಕಲಿಕಾರ್ಥಿ ಉತ್ತರ ಕೇಳಿದರು, ಆದರೆ ಎಣಿಸುವ ವಿಧಾನ ಅಭ್ಯಾಸ ಮಾಡಲಿಲ್ಲ.","ನೀವು ಶಾಂತವಾಗಿ ಸ್ಪಷ್ಟ ಉತ್ತರ ನೀಡಿದಿರಿ.","ಉತ್ತರ ಹೇಳುವ ಬದಲು ಸಹಾಯದೊಂದಿಗೆ ಮತ್ತೆ ಎಣಿಸಲು ಆಹ್ವಾನಿಸಿ.","ಪ್ರತಿ ಬ್ಲಾಕ್ ಮುಟ್ಟುತ್ತಾ ಮತ್ತೆ ಎಣಿಸಲು ಹೇಳಿ."],
+["ವೇಗವಾಗಿ ಎಣಿಸಿ, 1 ರಿಂದ 20 ನೆನಪಾಗುವವರೆಗೆ ಪುನರಾವರ್ತಿಸಲು ಹೇಳಿ.","ವೇಗವಾಗಿ ಎಣಿಸುವುದರಿಂದ ಬಿಡುವುದು ಮತ್ತು ಎರಡು ಬಾರಿ ಎಣಿಸುವುದು ಹೆಚ್ಚುತ್ತದೆ.","ಸಂಖ್ಯಾ ಪದಗಳ ಅಭ್ಯಾಸಕ್ಕೆ ಪ್ರೋತ್ಸಾಹಿಸಿದಿರಿ.","ನಿಧಾನವಾಗಿ ಪ್ರತಿ ಬ್ಲಾಕ್ ಪರಿಶೀಲಿಸುವುದು ಹೆಚ್ಚು ಸಹಾಯಕ.","ಒತ್ತಡ ಕಡಿಮೆ ಮಾಡಿ, ಬ್ಲಾಕ್ ಸರಿಸುತ್ತಾ ನಿಧಾನವಾಗಿ ಎಣಿಸಲು ಹೇಳಿ."],
+["1 ರಿಂದ 10 ಅಂಕಿಗಳನ್ನು ಕಾಗದದಲ್ಲಿ ಬರೆಯಲು ಹೇಳಿ.","ಅಂಕಿ ಬರೆಯುವುದು ವಸ್ತು ಎಣಿಸುವುದಕ್ಕಿಂತ ಬೇರೆ ಕೌಶಲ್ಯ.","ಸಂಖ್ಯೆಗಳಿಗೆ ಸಂಬಂಧಿಸಿದ ಶಾಂತ ಚಟುವಟಿಕೆ ನೀಡಿದಿರಿ.","ನಿಜವಾದ ಬ್ಲಾಕ್‌ಗಳನ್ನು ಬಳಸುವ ಚಟುವಟಿಕೆ ಹೆಚ್ಚು ಸೂಕ್ತ.","4 ಬ್ಲಾಕ್‌ಗಳ ಸಣ್ಣ ಗುಂಪನ್ನು ಮುಟ್ಟುತ್ತಾ ಎಣಿಸಲು ಹೇಳಿ."]];
+T.forEach(function(t,i){var o=OPTIONS[i];["text","why","wentWell","improve","next"].forEach(function(f,j){set(o[f],t[j])})});
+set("Why this happened:","ಇದು ಏಕೆ ಆಯಿತು: ");
+set(OUTCOMES.progress.learnerReply,"\"ಓ! ಒಂದು... ಎರಡು... ಮೂರು... (ಪ್ರತಿ ಬ್ಲಾಕ್ ಸರಿಸುತ್ತಾ) ...ಏಳು! ಏಳು ಬ್ಲಾಕ್‌ಗಳಿವೆ!\"");
+set(OUTCOMES.nochange.learnerReply,"\"ಸರಿ... ಏಳು. (ಮತ್ತೆ ಎಣಿಸುತ್ತಾ, ಕೆಲವನ್ನು ಎರಡು ಬಾರಿ ಮುಟ್ಟಿ) ...ಈಗ ಎಂಟೇ?\"");
+set(OUTCOMES.misconception.learnerReply,"\"ಒಂದು-ಎರಡು-ಮೂರು-ನಾಲ್ಕು-ಐದು-ಆರು-ಏಳು-ಎಂಟು-ಒಂಬತ್ತು! (ಮುಟ್ಟದೆ ಬೇಗ ತೋರಿಸುತ್ತಾ) ಮೊದಲಿನಂತೆ ಒಂಬತ್ತು!\"");
+set("Type my own response","ನನ್ನದೇ ಪ್ರತಿಕ್ರಿಯೆ ಬರೆಯುತ್ತೇನೆ");
+
+var on=localStorage.getItem("sparklLang")==="kn",orig=new Map();
+function walk(n){if(n.nodeType===3){var s=n.nodeValue,k=s.trim().replace(/\s+/g," "),v=K[k]||K[s.trim()];
+if(!v&&/^Welcome, .+!$/.test(k))v="ಸ್ವಾಗತ, "+k.slice(9);
+if(v&&on){if(!orig.has(n))orig.set(n,s);n.nodeValue=v}}else if(n.nodeName!=="SCRIPT"&&n.nodeName!=="STYLE"&&n.nodeName!=="TEXTAREA")n.childNodes.forEach(walk)}
+var b=document.createElement("button");b.className="btn btn-teal";b.id="lang";document.querySelector("#nav").parentNode.appendChild(b);
+function apply(){b.textContent=on?"English":"ಕನ್ನಡ";document.documentElement.lang=on?"kn":"en";if(on)walk(document.body);else{orig.forEach(function(s,n){n.nodeValue=s});orig.clear()}b.textContent=on?"English":"ಕನ್ನಡ"}
+b.onclick=function(){on=!on;localStorage.setItem("sparklLang",on?"kn":"en");apply()};
+new MutationObserver(function(m){if(on)m.forEach(function(r){r.addedNodes.forEach(walk)})}).observe(document.body,{childList:true,subtree:true});
+apply();
+})();
+</script>
+</body>
+</html>
