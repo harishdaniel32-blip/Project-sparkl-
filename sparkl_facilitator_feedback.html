@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SparkL | Founder Feedback Portal</title>
+<style>
+:root{--bg:#f5f3fa;--card:#fff;--ink:#27243a;--muted:#777286;--purple:#7050a8;--pale:#f0eafa;--line:#e7e1ef;--green:#31775c;--red:#a84a57}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,sans-serif}
+header{background:#292638;color:white;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:800;letter-spacing:.08em;color:#d8c4ff}.pill{font-size:12px;background:#514765;padding:5px 10px;border-radius:20px}
+main{max-width:900px;margin:25px auto;padding:0 15px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:20px;margin-bottom:16px;box-shadow:0 4px 16px #2926380a}
+h1{font-size:25px;margin:0 0 5px}h2{font-size:18px;margin:0 0 13px}h3{font-size:14px;margin:0 0 6px;color:var(--purple)}
+.muted{color:var(--muted)}.small{font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-weight:700;font-size:13px;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d9d2e5;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:105px;resize:vertical}
+button{border:0;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer;font:inherit}
+.primary{background:var(--purple);color:white}.secondary{background:var(--pale);color:var(--purple)}.logout{background:#514765;color:white}
+button:disabled{opacity:.5}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.notice{padding:12px;border-radius:9px;background:#f7f4fb;border-left:3px solid var(--purple);margin:10px 0}
+.comment{border:1px solid var(--line);border-radius:10px;padding:13px;margin:10px 0;background:#fff}
+.comment p{margin:8px 0}.meta{font-size:12px;color:var(--muted)}
+.badge{display:inline-block;padding:3px 8px;border-radius:20px;background:#eaf5ef;color:var(--green);font-size:11px;font-weight:700}
+.empty{padding:18px;text-align:center;color:var(--muted);background:#faf9fc;border-radius:10px}
+.hidden{display:none!important}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.demo{font-size:12px;background:#f8f6fb;border:1px dashed #cfc5df;border-radius:9px;padding:10px;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:18px 0}
+@media(max-width:620px){.grid{grid-template-columns:1fr}main{margin:17px auto}header{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ SPARKL</div><div class="row"><span class="pill">FOUNDER FEEDBACK PORTAL · DEMO</span><button id="logoutBtn" class="logout hidden" onclick="logout()">Log out</button></div></header>
+<main>
+<section id="loginView" class="card">
+ <h1>Welcome to SparkL</h1><p class="muted">Sign in to review or receive facilitator feedback.</p>
+ <label for="role">Sign in as</label><select id="role" onchange="updateLoginFields()"><option value="fac1">Facilitator A</option><option value="fac2">Facilitator B</option><option value="founder">Founder reviewer</option></select>
+ <div id="passwordWrap"><label for="password">Demo password</label><input id="password" type="password" placeholder="Enter demo password" value="sparkl123"></div>
+ <button class="primary" style="margin-top:14px" onclick="login()">Sign in</button>
+ <div class="demo"><b>Demo accounts</b><br>Facilitator A — facilitator.a@sparkl.demo<br>Facilitator B — facilitator.b@sparkl.demo<br>Founder reviewer — founder@sparkl.demo<br>Password for all: <b>sparkl123</b></div>
+ <p id="loginError" class="small" style="color:var(--red)"></p>
+</section>
+
+<section id="founderView" class="hidden">
+ <div class="card">
+  <div class="row"><div><h1>Founder feedback</h1><p class="muted">Write a comment and attach it to the correct facilitator and session.</p></div><span class="badge">Founder view</span></div>
+  <div class="grid">
+   <div><label for="facilitator">Facilitator</label><select id="facilitator"><option value="facA">Facilitator A</option><option value="facB">Facilitator B</option></select></div>
+   <div><label for="session">Session / moment ID</label><input id="session" value="Practice-2401 / MOM-101" placeholder="e.g. Practice-2401 / MOM-101"></div>
+  </div>
+  <label for="founderComment">Founder comment</label><textarea id="founderComment" placeholder="Write feedback for this facilitator..."></textarea>
+  <button class="primary" onclick="saveFounderComment()">Save comment for facilitator</button>
+  <p id="saveStatus" class="small muted"></p>
+ </div>
+ <div class="card"><h2>Saved feedback records</h2><div id="allComments"></div></div>
+</section>
+
+<section id="facilitatorView" class="hidden">
+ <div class="card">
+  <div class="row"><div><h1>Facilitator home</h1><p id="facWelcome" class="muted"></p></div><span class="badge">Facilitator view</span></div>
+  <div class="notice"><b>Founder feedback</b><br>New comments for your sessions will appear here after you sign in.</div>
+  <h2>Your founder comments</h2><div id="myComments"></div>
+ </div>
+</section>
+<footer>Prototype uses fictional accounts and browser-local storage. Do not enter real personal or confidential information.</footer>
+</main>
+<script>
+const ACCOUNTS={
+ fac1:{id:"facA",name:"Facilitator A",email:"facilitator.a@sparkl.demo",role:"facilitator"},
+ fac2:{id:"facB",name:"Facilitator B",email:"facilitator.b@sparkl.demo",role:"facilitator"},
+ founder:{id:"founder",name:"Founder Reviewer",email:"founder@sparkl.demo",role:"founder"}
+};
+const STORAGE_KEY="sparkl_founder_feedback_v2";
+let currentUser=null;
+function readRecords(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")}catch(e){return []}}
+function writeRecords(records){localStorage.setItem(STORAGE_KEY,JSON.stringify(records))}
+function updateLoginFields(){document.getElementById("passwordWrap").classList.remove("hidden")}
+function login(){
+ const account=ACCOUNTS[document.getElementById("role").value];
+ const password=document.getElementById("password").value;
+ if(password!=="sparkl123"){document.getElementById("loginError").textContent="Incorrect demo password. Please try again.";return}
+ currentUser=account;document.getElementById("loginView").classList.add("hidden");
+ document.getElementById("logoutBtn").classList.remove("hidden");
+ if(account.role==="founder"){document.getElementById("founderView").classList.remove("hidden");renderAllComments()}
+ else{document.getElementById("facilitatorView").classList.remove("hidden");renderMyComments()}
+}
+function logout(){
+ currentUser=null;
+ ["founderView","facilitatorView"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+ document.getElementById("loginView").classList.remove("hidden");
+ document.getElementById("logoutBtn").classList.add("hidden");
+ document.getElementById("password").value="sparkl123";
+}
+function saveFounderComment(){
+ const facilitatorId=document.getElementById("facilitator").value;
+ const session=document.getElementById("session").value.trim();
+ const comment=document.getElementById("founderComment").value.trim();
+ if(!session||!comment){document.getElementById("saveStatus").textContent="Please enter both a session/moment ID and a comment.";return}
+ const facilitatorName=facilitatorId==="facA"?"Facilitator A":"Facilitator B";
+ const records=readRecords();
+ records.push({id:"FB-"+Date.now(),facilitatorId,facilitatorName,session,comment,author:"Founder Reviewer",createdAt:new Date().toISOString()});
+ writeRecords(records);
+ document.getElementById("founderComment").value="";
+ document.getElementById("saveStatus").textContent="Saved. This comment will appear the next time "+facilitatorName+" signs in.";
+ renderAllComments();
+}
+function renderAllComments(){
+ const records=readRecords().slice().reverse(), target=document.getElementById("allComments");
+ if(!records.length){target.innerHTML='<div class="empty">No founder comments have been saved yet.</div>';return}
+ target.innerHTML=records.map(r=>`<article class="comment"><div class="row"><b>${esc(r.facilitatorName)}</b><span class="badge">Saved</span></div><div class="meta">${esc(r.session)} · ${new Date(r.createdAt).toLocaleString()}</div><p>${esc(r.comment)}</p></article>`).join("");
+}
+function renderMyComments(){
+ document.getElementById("facWelcome").textContent="Signed in as "+currentUser.name+" ("+currentUser.email+").";
+ const mine=readRecords().filter(r=>r.facilitatorId===currentUser.id).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+ const target=document.getElementById("myComments");
+ if(!mine.length){target.innerHTML='<div class="empty">No founder comments for your account yet. When the founder leaves feedback for you, it will appear here after you sign in again.</div>';return}
+ target.innerHTML=mine.map(r=>`<article class="comment"><div class="row"><b>Founder feedback</b><span class="badge">For you</span></div><div class="meta">Session / moment: ${esc(r.session)}<br>Received: ${new Date(r.createdAt).toLocaleString()}</div><p>${esc(r.comment)}</p><div class="meta">From: ${esc(r.author)}</div></article>`).join("");
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+</script>
+</body>
+</html>
